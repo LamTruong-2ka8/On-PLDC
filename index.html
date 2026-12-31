@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hành trình ôn thi của bạn — Pháp luật đại cương (C1–C4)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cyanAccent: {
+              DEFAULT: '#06b6d4',
+              light: '#22d3ee',
+              dark: '#0891b2',
+            },
+            surface: {
+              darkBg: '#0b1120',
+              darkBg2: '#0f172a',
+              darkCard: '#1e293b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(6, 182, 212, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(6, 182, 212, 0.6); }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 min-h-screen transition-colors duration-200 overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#0f172a]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button onclick="navigate('home')" class="flex items-center gap-3 text-left group min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-400 flex items-center justify-center text-white shadow-lg shadow-cyan-500/20 shrink-0 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-scale-balanced text-lg"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">Pháp luật đại cương</div>
+          <div class="text-[11px] text-cyan-600 dark:text-cyan-400 font-medium truncate">Chương 1 – 4 • 164 câu VNUA</div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/70 p-1 rounded-xl">
+        <button data-nav="home" onclick="navigate('home')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all">Trang chủ</button>
+        <button data-nav="history" onclick="navigate('history')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all">Lịch sử thi</button>
+        <button data-nav="manage" onclick="navigate('manage')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all">Quản lý câu hỏi</button>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- User Profile Button -->
+        <button onclick="openUserModal()" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium transition-colors" title="Đổi mã người dùng / Đồng bộ">
+          <span class="w-2 h-2 rounded-full bg-emerald-400" id="sync-dot"></span>
+          <i class="fa-regular fa-user text-cyan-600 dark:text-cyan-400"></i>
+          <span id="header-user-name" class="max-w-[85px] sm:max-w-[120px] truncate">Khách</span>
+        </button>
+
+        <!-- Share Link Button -->
+        <button onclick="openShareModal()" class="p-2 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/20 border border-cyan-500/20 transition-colors" title="Chia sẻ link">
+          <i class="fa-solid fa-share-nodes"></i>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-300 transition-colors" title="Chuyển giao diện Sáng / Tối">
+          <i id="theme-icon" class="fa-solid fa-sun"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Tabs -->
+    <div class="flex md:hidden border-t border-slate-200/80 dark:border-slate-800/80 px-2 py-1.5 gap-1 bg-white/95 dark:bg-[#0f172a]/95">
+      <button data-nav="home" onclick="navigate('home')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-semibold text-center transition-all">Trang chủ</button>
+      <button data-nav="history" onclick="navigate('history')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-semibold text-center transition-all">Lịch sử thi</button>
+      <button data-nav="manage" onclick="navigate('manage')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-semibold text-center transition-all">Quản lý</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-16">
+    <!-- Dynamic Views injected here -->
+    <div id="app-view" class="fade-in"></div>
+  </main>
+
+  <!-- Exam Setup Modal -->
+  <div id="setup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Thiết lập bài thi thử</span>
+          <h3 id="setup-modal-title" class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Chương 1</h3>
+        </div>
+        <button onclick="closeSetupModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            Số lượng câu hỏi <span id="setup-max-label" class="text-xs text-slate-500"></span>
+          </label>
+          <input id="setup-count" type="number" min="1" value="30" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0f172a] border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Thời gian làm bài (phút)</label>
+          <input id="setup-minutes" type="number" min="1" max="180" value="45" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0f172a] border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+        </div>
+        <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs text-cyan-800 dark:text-cyan-300 flex gap-2.5">
+          <i class="fa-solid fa-shuffle mt-0.5 shrink-0"></i>
+          <span>Thứ tự câu hỏi và vị trí đáp án A, B, C, D sẽ được <strong>xáo trộn ngẫu nhiên</strong> mỗi lần bắt đầu. Đáp án đúng được giữ liên kết bằng ID.</span>
+        </div>
+      </div>
+      <div class="flex gap-3 mt-6">
+        <button onclick="closeSetupModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-600 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Hủy</button>
+        <button onclick="confirmStartExam()" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-white text-sm font-semibold shadow-lg shadow-cyan-500/25 transition-all">Bắt đầu làm bài</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Submit Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xl mb-4">
+        <i class="fa-solid fa-paper-plane"></i>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Xác nhận nộp bài?</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
+      <div class="flex gap-3 mt-6">
+        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Làm tiếp</button>
+        <button onclick="submitExam(false)" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-sm font-semibold shadow-lg shadow-cyan-500/25">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Profile Modal -->
+  <div id="user-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Mã người dùng & Đồng bộ</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Mỗi mã người dùng có tiến độ và lịch sử thi riêng biệt.</p>
+        </div>
+        <button onclick="closeUserModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nhập mã người dùng / Tên của bạn</label>
+          <input id="user-code-input" type="text" placeholder="Ví dụ: lam_vnua, ban_A..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0f172a] border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Chỉ nên dùng chữ không dấu, số, dấu gạch dưới (ví dụ: <code>minh_anh</code>). Dữ liệu không bị ghi đè giữa hai người dùng khác mã.</p>
+        </div>
+        <div id="cloud-status-box" class="p-3 rounded-xl bg-slate-100 dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2.5">
+          <i class="fa-solid fa-cloud text-cyan-500"></i>
+          <span id="cloud-status-text">Đang kiểm tra kết nối đồng bộ...</span>
+        </div>
+      </div>
+      <div class="flex gap-3 mt-6">
+        <button onclick="closeUserModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Đóng</button>
+        <button onclick="saveUserProfile()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-sm font-semibold shadow-lg shadow-cyan-500/25">Lưu & Đồng bộ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Chia sẻ cho bạn bè</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Gửi đường link này để bạn bè cùng ôn thi với tiến độ riêng.</p>
+        </div>
+        <button onclick="closeShareModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-medium text-slate-500 dark:text-slate-400">Link chia sẻ chung (mỗi người tự nhập mã riêng)</label>
+          <div class="flex gap-2 mt-1">
+            <input id="share-url-input" type="text" readonly class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0f172a] border border-slate-300 dark:border-slate-600 text-xs text-slate-700 dark:text-slate-300" />
+            <button onclick="copyShareUrl('share-url-input')" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold shrink-0">Sao chép</button>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-medium text-slate-500 dark:text-slate-400">Link kèm mã của bạn (<span id="share-user-label" class="text-cyan-500 font-semibold"></span>)</label>
+          <div class="flex gap-2 mt-1">
+            <input id="share-user-url-input" type="text" readonly class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0f172a] border border-slate-300 dark:border-slate-600 text-xs text-slate-700 dark:text-slate-300" />
+            <button onclick="copyShareUrl('share-user-url-input')" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-900 dark:text-white text-xs font-semibold shrink-0">Sao chép</button>
+          </div>
+        </div>
+      </div>
+      <button onclick="closeShareModal()" class="w-full mt-6 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Xong</button>
+    </div>
+  </div>
+
+  <!-- Firebase Module + App Logic -->
+  <script type="module">
+    // =========================================================================
+    // 1. FIREBASE FIRESTORE SETUP (Optional Cloud Sync with graceful fallback)
+    // =========================================================================
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pldc-vnua-app';
+    window.cloudSync = {
+      enabled: false,
+      db: null,
+      auth: null,
+      uid: null,
+      async init() {
+        try {
+          if (typeof __firebase_config === 'undefined') {
+            this.updateUI(false, 'Chế độ cục bộ (chưa cấu hình đồng bộ đám mây)');
+            return;
+          }
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          this.db = getFirestore(app);
+          this.auth = getAuth(app);
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(this.auth, __initial_auth_token);
+            this.uid = cred.user.uid;
+          } else {
+            const cred = await signInAnonymously(this.auth);
+            this.uid = cred.user.uid;
+          }
+          this.enabled = true;
+          this.updateUI(true, 'Đã kết nối đồng bộ đám mây trực tuyến');
+          await window.loadUserDataFromCloud(window.state.userCode);
+        } catch (err) {
+          console.warn('Cloud sync unavailable:', err);
+          this.updateUI(false, 'Đang lưu tạm trên thiết bị (không có kết nối đồng bộ)');
+        }
+      },
+      updateUI(ok, text) {
+        const dot = document.getElementById('sync-dot');
+        const txt = document.getElementById('cloud-status-text');
+        if (dot) dot.className = `w-2 h-2 rounded-full ${ok ? 'bg-emerald-400' : 'bg-amber-400'}`;
+        if (txt) txt.textContent = text;
+      },
+      async save(userCode, data) {
+        if (!this.enabled || !this.auth.currentUser) return;
+        try {
+          const safeCode = encodeURIComponent(userCode.toLowerCase().trim());
+          const ref = doc(this.db, 'artifacts', appId, 'public', 'data', 'pldc_users_' + safeCode);
+          await setDoc(ref, {
+            userCode,
+            updatedAt: new Date().toISOString(),
+            progress: JSON.stringify(data.progress || {}),
+            history: JSON.stringify(data.history || [])
+          });
+        } catch (e) {
+          console.warn('Save to cloud failed:', e);
+        }
+      },
+      async load(userCode) {
+        if (!this.enabled || !this.auth.currentUser) return null;
+        try {
+          const safeCode = encodeURIComponent(userCode.toLowerCase().trim());
+          const ref = doc(this.db, 'artifacts', appId, 'public', 'data', 'pldc_users_' + safeCode);
+          const snap = await getDoc(ref);
+          if (snap.exists()) {
+            const raw = snap.data();
+            return {
+              progress: raw.progress ? JSON.parse(raw.progress) : {},
+              history: raw.history ? JSON.parse(raw.history) : []
+            };
+          }
+        } catch (e) {
+          console.warn('Load from cloud failed:', e);
+        }
+        return null;
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      window.cloudSync.init();
+    });
+  </script>
+
+  <script>
+    // =========================================================================
+    // 2. DATA BANK: 4 CHAPTERS, 164 QUESTIONS (CHƯƠNG 1 ĐẾN CHƯƠNG 4 - VNUA)
+    //    Each option has a unique ID. correctOptionId links to option.id.
+    // =========================================================================
+    const DEFAULT_CHAPTERS = [
+      { id: 'c1', name: 'Chương 1: Nhà nước và Pháp luật', shortName: 'Chương 1', desc: 'Khái niệm, đặc trưng nhà nước, quy phạm pháp luật, quan hệ pháp luật, vi phạm và trách nhiệm pháp lý.', range: 'Câu 1 – 38' },
+      { id: 'c2', name: 'Chương 2: Luật Hiến pháp và Luật Hành chính', shortName: 'Chương 2', desc: 'Bộ máy nhà nước (Quốc hội, Chủ tịch nước, Chính phủ, TAND, VKSND), cán bộ công chức và vi phạm hành chính.', range: 'Câu 39 – 94' },
+      { id: 'c3', name: 'Chương 3: Luật Dân sự và Tố tụng dân sự', shortName: 'Chương 3', desc: 'Quyền sở hữu (chiếm hữu, sử dụng, định đoạt), hợp đồng dân sự, thừa kế, di chúc và tố tụng dân sự.', range: 'Câu 95 – 130' },
+      { id: 'c4', name: 'Chương 4: Luật Hình sự và Tố tụng hình sự', shortName: 'Chương 4', desc: 'Tội phạm, các loại lỗi, phân loại tội phạm, thời hiệu truy cứu, hình phạt và tố tụng hình sự.', range: 'Câu 131 – 164' }
+    ];
+
+    // Helper to build question object cleanly
+    function q(id, chapter, text, opts, correctIdx, explanation, status = 'verified') {
+      const options = opts.map((t, i) => ({ id: `${id}_o${i + 1}`, text: t }));
+      return {
+        id: String(id),
+        chapter,
+        text,
+        options,
+        correctOptionId: options[correctIdx].id,
+        explanation,
+        verificationStatus: status
+      };
+    }
+
+    const DEFAULT_QUESTIONS = [
+      // ==================== CHƯƠNG 1 (Câu 1–38) ====================
+      q(1, 'c1', 'Điền tiếp vào dấu (...) cho đúng: "Nhà nước là tổ chức đặc biệt của quyền lực chính trị, một bộ máy chuyên làm nhiệm vụ..."', ['Cưỡng chế và thực hiện chức năng quản lý', 'Cưỡng chế và bắt buộc chung', 'Quản lý và duy trì trật tự xã hội', 'Quản lý và duy trì quyền lực xã hội'], 0, 'Theo định nghĩa của chủ nghĩa Mác – Lênin, Nhà nước là bộ máy chuyên làm nhiệm vụ cưỡng chế và thực hiện các chức năng quản lý đặc biệt nhằm duy trì trật tự xã hội.'),
+      q(2, 'c1', 'Một trong những đặc trưng của Nhà nước là:', ['Tính phổ biến rộng rãi', 'Tính chặt chẽ về hình thức', 'Có chủ quyền quốc gia', 'Cả 3 đáp án trên'], 2, 'Chủ quyền quốc gia là đặc trưng riêng có của Nhà nước (A và B là đặc điểm của pháp luật).'),
+      q(3, 'c1', 'Nội dung nào KHÔNG là đặc điểm của nhà nước:', ['Nhà nước ban hành pháp luật, dùng pháp luật làm công cụ quản lý xã hội', 'Nhà nước ra đời cùng sự xuất hiện của nhân loại', 'Nhà nước thực thi chủ quyền quốc gia', 'Nhà nước thực hiện quản lý dân cư theo lãnh thổ'], 1, 'Nhà nước không ra đời cùng sự xuất hiện của nhân loại mà chỉ xuất hiện khi xã hội có sự phân chia giai cấp và mâu thuẫn giai cấp không thể điều hòa.'),
+      q(4, 'c1', 'Đặc điểm nào sau đây giúp phân biệt quyền lực nhà nước với quyền lực trong xã hội cộng sản nguyên thủy?', ['Quyền lực do toàn xã hội tổ chức và phục vụ lợi ích chung của mọi thành viên', 'Quyền lực đặc biệt do một bộ máy chuyên làm nhiệm vụ cưỡng chế và quản lý thực hiện', 'Quyền lực dựa trên uy tín của tù trưởng, già làng', 'Quyền lực chỉ thực hiện bằng biện pháp thuyết phục'], 1, 'Quyền lực nguyên thủy hòa nhập với xã hội; quyền lực nhà nước do một lớp người tách khỏi sản xuất, có bộ máy cưỡng chế riêng thực hiện.'),
+      q(5, 'c1', 'Nhà nước phân chia dân cư theo đơn vị hành chính – lãnh thổ (tỉnh, xã...) là biểu hiện của đặc điểm nào?', ['Nhà nước có quyền lực đặc biệt', 'Nhà nước thực hiện quản lý dân cư theo lãnh thổ', 'Nhà nước thực thi chủ quyền quốc gia', 'Nhà nước quy định và thu thuế'], 1, 'Khác với chế độ thị tộc (quản lý theo huyết thống), Nhà nước quản lý dân cư theo các đơn vị hành chính – lãnh thổ.'),
+      q(6, 'c1', 'Cụm từ nào còn thiếu trong dấu (...) sau: "Pháp luật là hệ thống các quy tắc xử sự ... thể hiện ý chí của giai cấp thống trị trong xã hội"?', ['Do xã hội thừa nhận và được đảm bảo thực hiện bởi nhà nước', 'Do nhà nước ban hành, thừa nhận và được đảm bảo thực hiện bởi nhân dân lao động', 'Do nhà nước ban hành, thừa nhận và đảm bảo thực hiện', 'Do nhân dân ban hành, thừa nhận và được đảm bảo bởi nhà nước.'], 2, 'Pháp luật do nhà nước ban hành hoặc thừa nhận và được nhà nước đảm bảo thực hiện bằng sức mạnh cưỡng chế.'),
+      q(7, 'c1', 'Pháp luật khác quy phạm pháp luật ở dấu hiệu nào?', ['Là hệ thống quy tắc xử sự', 'Do nhà nước ban hành, thừa nhận và đảm bảo thực hiện', 'Thể hiện ý chí của giai cấp thống trị', 'Cả 3 đáp án trên'], 0, 'Quy phạm pháp luật là MỘT quy tắc xử sự; pháp luật là HỆ THỐNG các quy tắc xử sự.'),
+      q(8, 'c1', 'Những văn bản nào sau đây do Quốc hội ban hành?', ['Hiến pháp, Luật', 'Hiến pháp, Pháp lệnh và Lệnh', 'Luật, Lệnh và Quyết định', 'Luật, Pháp lệnh và Nghị định'], 0, 'Quốc hội ban hành Hiến pháp, Luật (và Nghị quyết). Pháp lệnh do UBTVQH ban hành; Lệnh, Quyết định do Chủ tịch nước ban hành; Nghị định do Chính phủ ban hành.'),
+      q(9, 'c1', 'Chủ thể KHÔNG được ban hành văn bản quy phạm pháp luật là:', ['Thủ tướng chính phủ', 'Chủ tịch nước', 'Tổng bí thư', 'Chánh án tòa án nhân dân tối cao'], 2, 'Tổng Bí thư là người đứng đầu Đảng Cộng sản Việt Nam, không phải chủ thể có thẩm quyền ban hành văn bản quy phạm pháp luật của Nhà nước.'),
+      q(10, 'c1', 'Nội dung nào KHÔNG thuộc khái niệm pháp luật:', ['Nhà nước ban hành hoặc thừa nhận và đảm bảo thực hiện', 'Là quy tắc xử sự chung', 'Điều chỉnh các quan hệ xã hội theo mục đích, định hướng của nhà nước', 'Cả 3 đáp án trên'], 3, 'Lưu ý cần kiểm tra: Trong đề cương gốc tô đỏ đáp án D ("Cả 3 đáp án trên"), tuy nhiên về mặt lý thuyết A, B, C đều là các dấu hiệu thuộc khái niệm pháp luật.', 'review'),
+      q(11, 'c1', 'Đặc điểm nào sau đây là đặc điểm của pháp luật?', ['Tính bắt buộc chung', 'Tính quy phạm phổ biến', 'Tính xác định về hình thức', 'Cả 3 đáp án trên'], 3, 'Pháp luật có 3 đặc điểm cơ bản: tính quy phạm phổ biến, tính xác định chặt chẽ về mặt hình thức và tính bắt buộc chung (được bảo đảm bởi nhà nước).'),
+      q(12, 'c1', 'Quy phạm pháp luật KHÁC quy phạm đạo đức ở điểm nào?', ['Là quy tắc xử sự trong đời sống xã hội', 'Do nhà nước ban hành hoặc thừa nhận và đảm bảo thực hiện bằng quyền lực nhà nước', 'Điều chỉnh các quan hệ xã hội', 'Được nhiều người tự giác thực hiện'], 1, 'Đạo đức cũng là quy tắc xử sự điều chỉnh quan hệ xã hội, nhưng chỉ quy phạm pháp luật mới do nhà nước ban hành/thừa nhận và đảm bảo bằng cưỡng chế.'),
+      q(13, 'c1', 'Trong quy phạm pháp luật, bộ phận nêu lên chủ thể và những hoàn cảnh điều kiện có thể xảy ra trong cuộc sống mà con người gặp phải là:', ['Giả định', 'Quy định', 'Chế tài', 'Cả ba bộ phận trên'], 0, 'Bộ phận giả định trả lời câu hỏi: Ai? Khi nào? Trong điều kiện, hoàn cảnh nào?'),
+      q(14, 'c1', 'Quy phạm: "Người nào giết người trong trường hợp vượt quá giới hạn phòng vệ chính đáng, thì bị phạt cải tạo không giam giữ đến một năm hoặc phạt tù từ ba tháng đến ba năm". Xác định quy phạm trên khuyết bộ phận nào?', ['Giả định', 'Quy định', 'Chế tài', 'Cả 3 bộ phận trên'], 1, 'Quy phạm có giả định ("Người nào giết người...") và chế tài ("thì bị phạt..."), không nêu cách xử sự nên khuyết bộ phận quy định.'),
+      q(15, 'c1', 'Trong quy phạm pháp luật: "Người nào tổ chức sử dụng trái phép chất ma túy dưới bất kỳ hình thức nào, thì bị phạt tù từ 02 năm đến 07 năm.", phần "thì bị phạt tù từ 02 năm đến 07 năm" thuộc:', ['Bộ phận chế tài', 'Bộ phận quy định', 'Bộ phận giả định', 'Cả 3 đáp án trên'], 0, 'Phần nêu biện pháp xử lý / hậu quả pháp lý bất lợi khi chủ thể không thực hiện đúng yêu cầu là bộ phận chế tài.'),
+      q(16, 'c1', 'Trong quy phạm pháp luật: "Cá nhân có quyền xác định, xác định lại dân tộc của mình.", phần "Cá nhân" thuộc:', ['Bộ phận giả định', 'Bộ phận quy định', 'Bộ phận chế tài', 'Cả 3 đáp án trên'], 0, '"Cá nhân" nêu chủ thể chịu sự điều chỉnh của quy phạm pháp luật nên thuộc bộ phận giả định.'),
+      q(17, 'c1', 'Bộ phận nào của quy phạm pháp luật nêu lên cách xử sự (được làm gì, không được làm gì, phải làm gì) mà chủ thể phải tuân theo?', ['Giả định', 'Quy định', 'Chế tài', 'Không có bộ phận nào'], 1, 'Quy định là bộ phận trung tâm nêu lên mệnh lệnh, quy tắc xử sự bắt buộc đối với chủ thể.'),
+      q(18, 'c1', 'Trong quy phạm: "Công dân có quyền tự do kinh doanh trong những ngành nghề mà pháp luật không cấm", phần "có quyền tự do kinh doanh trong những ngành nghề mà pháp luật không cấm" thuộc bộ phận:', ['Quy định', 'Giả định', 'Chế tài', 'Cả 3 đáp án trên'], 0, 'Mẹo nhớ: "Ai, khi nào" = Giả định; "Được/phải/không được làm gì" = Quy định; "Thì bị xử lý thế nào" = Chế tài.'),
+      q(19, 'c1', 'Khẳng định nào về quan hệ pháp luật đúng?', ['Là quan hệ đạo đức được xã hội thừa nhận', 'Là quan hệ tôn giáo được xã hội thực hiện', 'Là quan hệ tập quán đã tồn tại lâu đời trong cộng đồng xã hội', 'Là quan hệ xã hội được điều chỉnh bởi quy phạm pháp luật và được nhà nước đảm bảo thực hiện.'], 3, 'Quan hệ pháp luật là quan hệ xã hội được quy phạm pháp luật điều chỉnh, trong đó các bên có quyền và nghĩa vụ pháp lý được nhà nước bảo đảm thực hiện.'),
+      q(20, 'c1', 'Thời điểm cá nhân sinh ra và cá nhân chết dẫn đến sự xuất hiện hoặc mất đi của năng lực nào của chủ thể quan hệ pháp luật:', ['Năng lực hành vi', 'Năng lực chủ thể', 'Năng lực pháp luật', 'Cả 3 đáp án trên'], 2, 'Năng lực pháp luật của cá nhân có từ khi sinh ra và chấm dứt khi người đó chết.'),
+      q(21, 'c1', 'Chủ thể nào sau đây là chủ thể đặc biệt của quan hệ pháp luật:', ['Tổ chức chính trị - xã hội', 'Tổ chức xã hội - nghề nghiệp', 'Nhà nước', 'Tổ chức kinh tế'], 2, 'Nhà nước là chủ thể đặc biệt vì có chủ quyền quốc gia và quyền ban hành pháp luật.'),
+      q(22, 'c1', 'Chủ thể nào có năng lực pháp luật và năng lực hành vi xuất hiện đồng thời:', ['Người nước ngoài', 'Người không quốc tịch', 'Tổ chức', 'Công dân'], 2, 'Đối với tổ chức (pháp nhân), năng lực pháp luật và năng lực hành vi phát sinh đồng thời từ khi tổ chức được thành lập hợp pháp.'),
+      q(23, 'c1', 'Năng lực hành vi được hiểu là:', ['Khả năng có quyền và nghĩa vụ công dân', 'Khả năng tự mình xác lập và thực hiện quyền, nghĩa vụ pháp lý', 'Khả năng có quyền và nghĩa vụ pháp lý', 'Cả 3 đáp án trên'], 1, 'Năng lực hành vi nhấn mạnh khả năng bằng hành vi của chính mình để xác lập và thực hiện quyền, nghĩa vụ pháp lý.'),
+      q(24, 'c1', '"Khả năng mà nhà nước thừa nhận cho các tổ chức, cá nhân bằng hành vi của mình tự xác lập và thực hiện các quyền và nghĩa vụ pháp lý" là nội dung của:', ['Năng lực chủ thể', 'Năng lực pháp luật', 'Năng lực hành vi', 'Tất cả các đáp án trên'], 2, 'Đây chính là định nghĩa đầy đủ của năng lực hành vi pháp lý.'),
+      q(25, 'c1', 'Nội dung nào KHÔNG thuộc khái niệm quan hệ pháp luật:', ['Quyền và nghĩa vụ pháp lý luôn được các bên tự nguyện thực hiện', 'Là quan hệ xã hội', 'Được quy phạm pháp luật điều chỉnh', 'Cả 3 đáp án trên'], 0, 'Không phải lúc nào các bên cũng tự nguyện thực hiện; khi có vi phạm, Nhà nước sẽ áp dụng biện pháp cưỡng chế.'),
+      q(26, 'c1', 'A mua xe ô tô của B với giá 1 tỷ đồng. A, B trong quan hệ pháp luật này là:', ['Nội dung của quan hệ pháp luật', 'Khách thể của quan hệ pháp luật', 'Chủ thể của quan hệ pháp luật', 'Cả 3 đáp án trên'], 2, 'A và B là các bên tham gia trực tiếp vào quan hệ pháp luật nên là chủ thể.'),
+      q(27, 'c1', 'Quan hệ pháp luật được cấu thành bởi các bộ phận nào?', ['Giả định, quy định, chế tài', 'Mặt khách quan, mặt chủ quan', 'Năng lực pháp luật, năng lực hành vi', 'Chủ thể, nội dung, khách thể'], 3, 'Cấu trúc của quan hệ pháp luật gồm 3 yếu tố: Chủ thể, Nội dung và Khách thể.'),
+      q(28, 'c1', 'Nội dung của quan hệ pháp luật là:', ['Các bên tham gia quan hệ pháp luật', 'Quyền và nghĩa vụ pháp lý của các chủ thể', 'Lợi ích mà các bên hướng tới khi tham gia quan hệ', 'Quy phạm pháp luật điều chỉnh quan hệ đó'], 1, 'Nội dung quan hệ pháp luật bao gồm tổng thể quyền và nghĩa vụ pháp lý tương ứng của các chủ thể.'),
+      q(29, 'c1', 'A thuê B sửa nhà với giá 50 triệu đồng. Ngôi nhà được sửa chữa và khoản tiền công trong quan hệ này là:', ['Chủ thể của quan hệ pháp luật', 'Nội dung của quan hệ pháp luật', 'Sự kiện pháp lý', 'Khách thể của quan hệ pháp luật'], 3, 'Khách thể là lợi ích vật chất hoặc tinh thần mà các chủ thể hướng tới khi tham gia quan hệ pháp luật.'),
+      q(30, 'c1', 'Sinh viên A theo dõi đã biết chỗ cất tiền của bạn cùng phòng, dự định sẽ lấy trộm, suy nghĩ nhiều phương án lấy tiền nhưng chưa thực hiện. Khẳng định nào sau đây là đúng?', ['A đã vi phạm pháp luật', 'A thực hiện hành vi vi phạm pháp luật nhưng chưa đạt', 'A tự ý nửa chừng chấm dứt hành vi vi phạm pháp luật', 'A chưa vi phạm pháp luật'], 3, 'Ý nghĩ, dự định chưa biểu hiện thành hành vi thực tế ra bên ngoài thì chưa phải là vi phạm pháp luật.'),
+      q(31, 'c1', 'Do mâu thuẫn với hàng xóm, ông A đã lén bỏ thuốc độc vào bể nước nhà bà B làm cả nhà bà B bị ngộ độc dẫn đến tử vong. Hành vi vi phạm của ông A thuộc loại:', ['Vi phạm hình sự', 'Vi phạm hành chính', 'Vi phạm dân sự', 'Vi phạm kỷ luật'], 0, 'Hành vi đầu độc gây chết người có tính chất nguy hiểm đặc biệt cao cho xã hội, cấu thành tội phạm hình sự (Tội giết người).'),
+      q(32, 'c1', 'Đáp án nào sau đây là vi phạm pháp luật:', ['Vi phạm hành chính', 'Vi phạm dân sự', 'Vi phạm kỷ luật nhà nước', 'Cả 3 đáp án trên'], 3, 'Các loại vi phạm pháp luật bao gồm: hình sự, hành chính, dân sự và kỷ luật.'),
+      q(33, 'c1', 'Trường hợp nào sau đây là vi phạm pháp luật:', ['Công ty A giao hàng không đúng số lượng theo hợp đồng giao kết với Công ty B', 'Anh A (18 tuổi, năng lực nhận thức bình thường) không trả nợ anh B theo như thỏa thuận dù đã hết hạn vay nợ', 'Anh A (18 tuổi, năng lực nhận thức bình thường) đổ rác thải sinh hoạt không đúng nơi quy định tại khu dân cư', 'Cả 3 đáp án trên'], 3, 'Cả 3 trường hợp đều là hành vi trái pháp luật (dân sự và hành chính), có lỗi và do chủ thể có năng lực trách nhiệm pháp lý thực hiện.'),
+      q(34, 'c1', 'Bên vi phạm hợp đồng thuê nhà bị áp dụng trách nhiệm pháp lý nào:', ['Trách nhiệm dân sự', 'Trách nhiệm kỉ luật', 'Trách nhiệm hình sự', 'Trách nhiệm hành chính'], 0, 'Tranh chấp/vi phạm hợp đồng thuê nhà thuộc lĩnh vực dân sự nên áp dụng trách nhiệm dân sự.'),
+      q(35, 'c1', 'Dấu hiệu nào sau đây KHÔNG phải là dấu hiệu của vi phạm pháp luật?', ['Là hành vi trái pháp luật', 'Luôn gây ra thiệt hại về vật chất', 'Là hành vi có lỗi', 'Do chủ thể có năng lực trách nhiệm pháp lý thực hiện'], 1, 'Vi phạm pháp luật có thể gây thiệt hại vật chất, tinh thần hoặc chỉ là nguy cơ đe dọa gây thiệt hại.'),
+      q(36, 'c1', 'Trách nhiệm pháp lý được hiểu là:', ['Nghĩa vụ đạo đức của công dân đối với xã hội', 'Sự tự nguyện bồi thường của người gây thiệt hại', 'Sự bắt buộc phải gánh chịu hậu quả pháp lý bất lợi do vi phạm pháp luật', 'Quyền của nhà nước đối với công dân'], 2, 'Trách nhiệm pháp lý là hậu quả pháp lý bất lợi mang tính cưỡng chế mà chủ thể vi phạm pháp luật phải gánh chịu.'),
+      q(37, 'c1', 'Công chức H thường xuyên đi làm muộn, vi phạm nội quy cơ quan và bị Thủ trưởng ra quyết định kỷ luật khiển trách. H phải chịu loại trách nhiệm pháp lý nào?', ['Trách nhiệm hành chính', 'Trách nhiệm dân sự', 'Trách nhiệm hình sự', 'Trách nhiệm kỷ luật'], 3, 'Vi phạm nội quy, quy chế của cơ quan nhà nước bị xử lý bằng trách nhiệm kỷ luật (khiển trách, cảnh cáo...).'),
+      q(38, 'c1', 'Căn cứ để truy cứu trách nhiệm bồi thường thiệt hại (trách nhiệm dân sự) gồm:', ['Có hành vi vi phạm pháp luật và có thiệt hại thực tế xảy ra', 'Có mối quan hệ nhân quả giữa hành vi vi phạm và thiệt hại', 'Có lỗi của người gây thiệt hại (trừ trường hợp luật quy định khác)', 'Cả 3 đáp án trên'], 3, 'Trách nhiệm bồi thường thiệt hại ngoài hợp đồng đòi hỏi đủ 4 yếu tố: hành vi trái pháp luật, thiệt hại thực tế, mối quan hệ nhân quả và lỗi.'),
+
+      // ==================== CHƯƠNG 2 (Câu 39–94) ====================
+      q(39, 'c2', 'Bộ máy nhà nước Việt Nam hiện nay KHÔNG có cơ quan nào?', ['Ủy ban nhân dân', 'Hội đồng nhân dân', 'Nghị viện nhân dân', 'Tòa án nhân dân'], 2, 'Cơ quan đại biểu cao nhất của Nhân dân ở Việt Nam là Quốc hội, không gọi là Nghị viện nhân dân.'),
+      q(40, 'c2', 'Nguyên tắc tổ chức và hoạt động của bộ máy nhà nước Việt Nam: quyền lực nhà nước là thống nhất, có sự phân công, phối hợp, kiểm soát giữa các cơ quan trong việc thực hiện các quyền:', ['Lập hiến, giám sát, xét xử', 'Hành pháp, công tố, kiểm toán', 'Lập pháp, giám sát, kiểm sát', 'Lập pháp, hành pháp, tư pháp'], 3, 'Điều 2 Hiến pháp 2013 quy định rõ 3 nhánh quyền: lập pháp, hành pháp, tư pháp.'),
+      q(41, 'c2', 'Quyền nào sau đây là quyền con người, quyền cơ bản của công dân được Hiến pháp 2013 ghi nhận?', ['Quyền sống', 'Quyền bất khả xâm phạm về thân thể', 'Quyền tự do kinh doanh trong những ngành nghề pháp luật không cấm', 'Cả 3 đáp án trên'], 3, 'Hiến pháp 2013 ghi nhận đầy đủ cả ba quyền cơ bản này.'),
+      q(42, 'c2', 'Nghĩa vụ nào sau đây là nghĩa vụ cơ bản của công dân theo Hiến pháp 2013?', ['Bảo vệ Tổ quốc', 'Nộp thuế theo luật định', 'Tuân theo Hiến pháp và pháp luật', 'Cả 3 đáp án trên'], 3, 'Công dân có nghĩa vụ bảo vệ Tổ quốc, nộp thuế theo luật định và tuân theo Hiến pháp, pháp luật.'),
+      q(43, 'c2', 'Hội đồng dân tộc và các ủy ban như: Ủy ban pháp luật, Ủy ban tư pháp, Ủy ban Quốc phòng An ninh... là cơ quan của:', ['Quốc hội', 'Chính phủ', 'Chủ tịch nước', 'Tòa án nhân dân tối cao'], 0, 'Hội đồng dân tộc và các Ủy ban chuyên môn là các cơ quan của Quốc hội.'),
+      q(44, 'c2', 'Theo Hiến pháp năm 2013, Quốc hội là:', ['Cơ quan hành chính nhà nước cao nhất', 'Cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất', 'Cơ quan thực hiện quyền tư pháp', 'Cơ quan thường trực của Ủy ban thường vụ Quốc hội'], 1, 'Quốc hội là cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất của nước CHXHCN Việt Nam.'),
+      q(45, 'c2', 'Cơ quan thường trực của Quốc hội là:', ['Hội đồng dân tộc', 'Ủy ban thường vụ Quốc hội', 'Chính phủ', 'Văn phòng Quốc hội'], 1, 'Ủy ban thường vụ Quốc hội là cơ quan thường trực của Quốc hội giữa hai kỳ họp.'),
+      q(46, 'c2', 'Nhiệm kỳ của mỗi khóa Quốc hội là:', ['4 năm', '5 năm', '6 năm', '7 năm'], 1, 'Nhiệm kỳ của mỗi khóa Quốc hội là 5 năm.'),
+      q(47, 'c2', 'Quốc hội họp công khai, mỗi năm họp:', ['1 kỳ', '2 kỳ', '3 kỳ', '4 kỳ'], 1, 'Quốc hội họp mỗi năm 2 kỳ thường lệ (và có thể họp bất thường khi cần thiết).'),
+      q(48, 'c2', 'Trong trường hợp đặc biệt, nếu được ít nhất 2/3 tổng số đại biểu tán thành, Quốc hội có thể rút ngắn hoặc kéo dài nhiệm kỳ nhưng không quá:', ['6 tháng', '12 tháng', '18 tháng', '24 tháng'], 1, 'Nhiệm kỳ Quốc hội chỉ được kéo dài không quá 12 tháng, trừ trường hợp có chiến tranh.'),
+      q(49, 'c2', 'Văn bản do Ủy ban thường vụ Quốc hội ban hành có tên gọi là:', ['Luật', 'Pháp lệnh, nghị quyết', 'Nghị định', 'Lệnh, quyết định'], 1, 'UBTVQH ban hành Pháp lệnh và Nghị quyết.'),
+      q(50, 'c2', 'Trong bộ máy nhà nước Việt Nam, Chủ tịch nước là:', ['Người đứng đầu cơ quan quyền lực nhà nước', 'Người đứng đầu cơ quan hành chính nhà nước', 'Người đứng đầu cơ quan tư pháp nhà nước', 'Người đứng đầu nhà nước, thay mặt nhà nước về đối nội và đối ngoại'], 3, 'Chủ tịch nước là nguyên thủ quốc gia, thay mặt nước CHXHCN Việt Nam về đối nội và đối ngoại.'),
+      q(51, 'c2', 'Chủ tịch nước do cơ quan nào bầu:', ['Quốc hội', 'Viện kiểm sát nhân dân tối cao', 'Chính phủ', 'Tòa án nhân dân tối cao'], 0, 'Chủ tịch nước do Quốc hội bầu trong số các đại biểu Quốc hội.'),
+      q(52, 'c2', 'Nhiệm kỳ của Chủ tịch nước:', ['Theo nhiệm kỳ của Quốc hội', 'Theo nhiệm kỳ của Viện kiểm sát nhân dân tối cao', 'Theo nhiệm kỳ của Chính phủ', 'Theo nhiệm kỳ của Tòa án nhân dân tối cao'], 0, 'Nhiệm kỳ của Chủ tịch nước theo nhiệm kỳ của Quốc hội (5 năm).'),
+      q(53, 'c2', 'Ai có quyền công bố Hiến pháp, luật, pháp lệnh?', ['Chủ tịch Quốc hội', 'Thủ tướng Chính phủ', 'Chủ tịch nước', 'Tổng Bí thư'], 2, 'Chủ tịch nước có thẩm quyền công bố Hiến pháp, luật, pháp lệnh.'),
+      q(54, 'c2', 'Chủ tịch nước được bầu từ đâu?', ['Trong số thành viên Chính phủ', 'Trong số đại biểu Quốc hội', 'Trong số công dân Việt Nam từ đủ 35 tuổi', 'Trong số đại biểu Hội đồng nhân dân cấp tỉnh'], 1, 'Hiến pháp 2013 quy định Chủ tịch nước do Quốc hội bầu trong số đại biểu Quốc hội.'),
+      q(55, 'c2', 'Ai thống lĩnh lực lượng vũ trang nhân dân và giữ chức Chủ tịch Hội đồng quốc phòng và an ninh?', ['Thủ tướng Chính phủ', 'Bộ trưởng Bộ Quốc phòng', 'Chủ tịch nước', 'Chủ tịch Quốc hội'], 2, 'Đây là thẩm quyền hiến định của Chủ tịch nước.'),
+      q(56, 'c2', 'Thẩm quyền quyết định cho nhập quốc tịch, thôi quốc tịch Việt Nam thuộc về:', ['Bộ trưởng Bộ Tư pháp', 'Thủ tướng Chính phủ', 'Quốc hội', 'Chủ tịch nước'], 3, 'Chủ tịch nước quyết định cho nhập quốc tịch, thôi quốc tịch, trở lại quốc tịch hoặc tước quốc tịch Việt Nam.'),
+      q(57, 'c2', 'Thành phần Chính phủ KHÔNG gồm:', ['Thủ tướng Chính phủ', 'Các Bộ trưởng và Thủ trưởng cơ quan ngang bộ', 'Các phó Thủ tướng Chính phủ', 'Chủ tịch UBND của các tỉnh, thành phố trực thuộc Trung ương'], 3, 'Chính phủ gồm Thủ tướng, các Phó Thủ tướng, các Bộ trưởng và Thủ trưởng cơ quan ngang bộ.'),
+      q(58, 'c2', 'Cơ quan nào là cơ quan chuyên môn của Chính phủ:', ['Bộ Công an', 'Bộ Tư pháp', 'Bộ Giáo dục và Đào tạo', 'Cả 3 đáp án trên'], 3, 'Các Bộ là cơ quan chuyên môn quản lý ngành, lĩnh vực của Chính phủ.'),
+      q(59, 'c2', 'Chính phủ họp thường kỳ mỗi tháng:', ['03 lần', '04 lần', '01 lần', '02 lần'], 2, 'Chính phủ họp thường kỳ mỗi tháng một lần.'),
+      q(60, 'c2', 'Thủ tướng Chính phủ là:', ['Người đứng đầu Chính phủ', 'Người đứng đầu Nhà nước', 'Nguyên thủ quốc gia', 'Người đứng đầu Quốc hội'], 0, 'Thủ tướng là người đứng đầu Chính phủ, chịu trách nhiệm trước Quốc hội về hoạt động của Chính phủ.'),
+      q(61, 'c2', 'Bộ Nông nghiệp và Môi trường là cơ quan chuyên môn của:', ['Chính phủ', 'Tòa án nhân dân', 'Viện kiểm sát nhân dân', 'Quốc hội'], 0, 'Các Bộ thuộc Chính phủ và chịu trách nhiệm quản lý nhà nước theo ngành.'),
+      q(62, 'c2', 'Chính phủ là:', ['Cơ quan hành chính nhà nước cao nhất, thực hiện quyền hành pháp, là cơ quan chấp hành của Quốc hội', 'Cơ quan quyền lực nhà nước cao nhất', 'Cơ quan thực hiện quyền công tố', 'Cơ quan giám sát tối cao hoạt động của Nhà nước'], 0, 'Điều 94 Hiến pháp 2013 khẳng định vị trí hiến định này của Chính phủ.'),
+      q(63, 'c2', 'Trong các thành viên Chính phủ, ai bắt buộc phải là đại biểu Quốc hội?', ['Các Phó Thủ tướng', 'Các Bộ trưởng', 'Thủ tướng Chính phủ', 'Tất cả thành viên Chính phủ'], 2, 'Chỉ có Thủ tướng Chính phủ bắt buộc phải là đại biểu Quốc hội.'),
+      q(64, 'c2', 'Phiên họp Chính phủ chỉ được tiến hành khi có ít nhất bao nhiêu thành viên Chính phủ tham dự?', ['1/2 tổng số thành viên', '2/3 tổng số thành viên', '3/4 tổng số thành viên', 'Toàn bộ thành viên'], 1, 'Phiên họp Chính phủ hợp lệ khi có ít nhất 2/3 tổng số thành viên tham dự.'),
+      q(65, 'c2', 'Khẳng định "...là cơ quan quyền lực nhà nước ở địa phương, đại diện cho ý chí, nguyện vọng và quyền làm chủ của Nhân dân, chịu trách nhiệm trước Nhân dân địa phương và cơ quan nhà nước cấp trên" là vị trí của cơ quan:', ['Chính phủ', 'Hội đồng nhân dân', 'Quốc hội', 'Chủ tịch nước'], 1, 'Hội đồng nhân dân (HĐND) là cơ quan quyền lực nhà nước ở địa phương.'),
+      q(66, 'c2', 'Hội đồng nhân dân các cấp do ai bầu ra?', ['Quốc hội', 'Ủy ban nhân dân cùng cấp', 'Hội đồng nhân dân cấp trên', 'Nhân dân địa phương'], 3, 'Nhân dân địa phương trực tiếp bầu ra đại biểu HĐND các cấp.'),
+      q(67, 'c2', 'Hội đồng nhân dân họp thường lệ mỗi năm ít nhất:', ['1 kỳ', '3 kỳ', '4 kỳ', '2 kỳ'], 3, 'HĐND họp thường lệ mỗi năm ít nhất 2 kỳ.'),
+      q(68, 'c2', 'Ủy ban nhân dân là:', ['Cơ quan hành chính nhà nước ở địa phương', 'Cơ quan tư pháp ở địa phương', 'Cơ quan quyền lực nhà nước ở địa phương', 'Cả 3 đáp án trên'], 0, 'UBND là cơ quan chấp hành của HĐND và là cơ quan hành chính nhà nước ở địa phương.'),
+      q(69, 'c2', 'Sở là cơ quan quản lý chuyên môn trực thuộc:', ['Ủy ban nhân dân cấp xã', 'Bộ', 'Chính phủ', 'Ủy ban nhân dân cấp tỉnh'], 3, 'Sở là cơ quan chuyên môn thuộc UBND cấp tỉnh (chịu sự chỉ đạo về chuyên môn của Bộ).'),
+      q(70, 'c2', 'Ủy ban nhân dân do cơ quan nào bầu?', ['Hội đồng nhân dân cùng cấp', 'Nhân dân địa phương', 'Ủy ban nhân dân cấp trên', 'Chính phủ'], 0, 'UBND do HĐND cùng cấp bầu ra.'),
+      q(71, 'c2', 'Chủ tịch Ủy ban nhân dân tỉnh (được bầu theo nhiệm kỳ) thuộc nhóm nào?', ['Công chức', 'Cán bộ', 'Viên chức', 'Người lao động'], 1, 'Cán bộ là người được bầu cử, phê chuẩn, bổ nhiệm giữ chức vụ theo nhiệm kỳ.'),
+      q(72, 'c2', 'Chức năng của tòa án nhân dân là:', ['Xét xử, thực hiện quyền tư pháp', 'Thực hiện quyền công tố', 'Kiểm sát hoạt động tư pháp', 'Cả 3 đáp án trên'], 0, 'TAND là cơ quan xét xử, thực hiện quyền tư pháp (công tố và kiểm sát là của VKSND).'),
+      q(73, 'c2', 'Nội dung nào là nhiệm vụ của Tòa án nhân dân:', ['Bảo vệ chế độ xã hội chủ nghĩa', 'Bảo vệ công lý, bảo vệ quyền con người, quyền công dân', 'Bảo vệ lợi ích Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân', 'Cả 3 đáp án trên'], 3, 'Cả 3 nội dung đều là nhiệm vụ hiến định của TAND.'),
+      q(74, 'c2', 'Chánh án Tòa án nhân dân tối cao do ai bầu?', ['Chủ tịch nước bổ nhiệm', 'Quốc hội bầu theo đề nghị của Chủ tịch nước', 'Thủ tướng Chính phủ đề nghị, Quốc hội phê chuẩn', 'Hội đồng thẩm phán bầu'], 1, 'Chánh án TAND tối cao do Quốc hội bầu, miễn nhiệm, bãi nhiệm theo đề nghị của Chủ tịch nước.'),
+      q(75, 'c2', 'Thực hành quyền công tố là chức năng của cơ quan:', ['Tòa án nhân dân', 'Ủy ban nhân dân', 'Hội đồng nhân dân', 'Viện Kiểm sát nhân dân'], 3, 'VKSND thực hành quyền công tố và kiểm sát hoạt động tư pháp.'),
+      q(76, 'c2', 'Viện kiểm sát nhân dân có chức năng:', ['Xét xử các vụ án', 'Quản lý hành chính nhà nước', 'Thực hành quyền công tố, kiểm sát hoạt động tư pháp', 'Kiểm toán tài chính công'], 2, 'Hai chức năng chính của VKSND là thực hành quyền công tố và kiểm sát hoạt động tư pháp.'),
+      q(77, 'c2', 'Hội đồng bầu cử quốc gia và kiểm toán Nhà nước là cơ quan do:', ['Chính phủ thành lập', 'Quốc hội thành lập', 'Chủ tịch nước thành lập', 'Thủ tướng chính phủ thành lập'], 1, 'Đây là hai thiết chế hiến định độc lập do Quốc hội thành lập.'),
+      q(78, 'c2', 'Chủ thể nào KHÔNG phải là chủ thể quản lý của Luật Hành chính?', ['Cơ quan hành chính nhà nước', 'Tổ chức được nhà nước trao quyền', 'Cá nhân (công dân, người nước ngoài, người không quốc tịch)', 'Cán bộ, công chức, viên chức nhà nước.'], 2, 'Cá nhân thông thường là đối tượng bị quản lý hành chính, không phải chủ thể quản lý.'),
+      q(79, 'c2', 'Anh A được tuyển dụng vào làm chuyên viên tại Bộ Khoa học và Công nghệ, có trong biên chế, được hưởng lương từ ngân sách. Vậy anh A là:', ['Cán bộ', 'Viên chức', 'Công chức', 'Tất cả các đáp án trên'], 2, 'Tuyển dụng vào ngạch, trong biên chế cơ quan hành chính nhà nước và hưởng lương từ ngân sách là công chức.'),
+      q(80, 'c2', 'Chủ thể quản lý trong Luật Hành chính KHÔNG gồm:', ['Cơ quan hành chính nhà nước', 'Cán bộ, công chức, viên chức', 'Tổ chức được nhà nước trao quyền', 'Doanh nghiệp tư nhân'], 3, 'Doanh nghiệp tư nhân không có quyền lực hành chính nhà nước nên không phải chủ thể quản lý.'),
+      q(81, 'c2', 'Người được tuyển dụng theo vị trí việc làm, làm việc tại đơn vị sự nghiệp công lập theo chế độ hợp đồng làm việc, hưởng lương từ quỹ lương của đơn vị là:', ['Viên chức', 'Cán bộ', 'Công chức', 'Người lao động theo hợp đồng lao động'], 0, 'Đặc điểm nhận diện viên chức: làm việc tại đơn vị sự nghiệp công lập theo hợp đồng làm việc.'),
+      q(82, 'c2', 'Khẳng định nào về vi phạm hành chính đúng?', ['Là hành vi ít nguy hiểm cho xã hội hơn so với tội phạm hình sự', 'Phải chịu hình phạt', 'Chủ thể thực hiện hành vi phải có năng lực hành vi hình sự', 'Chỉ cá nhân mới thực hiện được hành vi'], 0, 'Vi phạm hành chính có mức độ nguy hiểm cho xã hội thấp hơn tội phạm và không phải chịu hình phạt hình sự.'),
+      q(83, 'c2', 'Anh A (15 tuổi, công dân Việt Nam, có năng lực hành vi) điều khiển xe đạp điện đến ngã tư vô ý vượt đèn đỏ, bị cảnh sát giao thông B ra quyết định xử phạt hành chính. Theo anh (chị), cảnh sát B sẽ áp dụng hình thức xử phạt nào đối với A:', ['Trục xuất', 'Phạt tiền', 'Cảnh cáo', 'Cả 3 phương án trên đều sai'], 3, 'Người từ đủ 14 đến dưới 16 tuổi chỉ bị xử phạt VPHC khi có lỗi CỐ Ý. A vô ý nên không bị xử phạt.'),
+      q(84, 'c2', 'Mức phạt tiền tối đa áp dụng với tổ chức vi phạm hành chính (không tính đối với lĩnh vực thuế, tài chính ngân hàng...) là:', ['3 tỷ', '1 tỷ', '2 tỷ', '5 tỷ'], 2, 'Mức phạt tiền tối đa trong VPHC đối với cá nhân là 1 tỷ đồng và tổ chức là 2 tỷ đồng (trừ một số lĩnh vực đặc thù).'),
+      q(85, 'c2', 'Hình thức xử phạt vi phạm hành chính nào chỉ áp dụng đối với người nước ngoài?', ['Đình chỉ hoạt động có thời hạn', 'Cảnh cáo', 'Trục xuất', 'Phạt tiền'], 2, 'Trục xuất là hình thức xử phạt chỉ áp dụng đối với người nước ngoài có hành vi vi phạm pháp luật Việt Nam.'),
+      q(86, 'c2', 'A chở 80kg thịt lợn chết vì dịch đi tiêu thụ bị cơ quan có thẩm quyền xử phạt hành chính (phạt tiền). Hình thức xử phạt bổ sung nào áp dụng kèm theo phạt chính trong trường hợp này?', ['Tịch thu tang vật, phương tiện vi phạm hành chính', 'Cảnh cáo', 'Trục xuất', 'Tất cả các phương án trên'], 0, 'Tịch thu tang vật, phương tiện vi phạm là hình thức xử phạt bổ sung đi kèm phạt tiền.'),
+      q(87, 'c2', 'Đối với cùng một vi phạm hành chính thì mức phạt tiền đối với tổ chức bằng:', ['05 lần mức phạt tiền đối với cá nhân', '04 lần mức phạt tiền đối với cá nhân', '02 lần mức phạt tiền đối với cá nhân', '03 lần mức phạt tiền đối với cá nhân'], 2, 'Luật Xử lý VPHC quy định mức phạt tiền của tổ chức gấp 02 lần cá nhân.'),
+      q(88, 'c2', 'Cá nhân từ đủ 14 tuổi đến dưới 16 tuổi bị xử phạt vi phạm hành chính trong trường hợp nào?', ['Mọi vi phạm hành chính', 'Vi phạm hành chính do vô ý', 'Vi phạm hành chính do cố ý', 'Không bị xử phạt trong mọi trường hợp'], 2, 'Người từ đủ 14 đến dưới 16 tuổi chỉ bị xử phạt VPHC do lỗi cố ý.'),
+      q(89, 'c2', 'Nguyên tắc nào sau đây là nguyên tắc xử phạt vi phạm hành chính?', ['Một hành vi vi phạm hành chính chỉ bị xử phạt một lần', 'Người vi phạm phải tự chứng minh mình không vi phạm', 'Tổ chức và cá nhân có cùng hành vi thì bị phạt tiền như nhau', 'Mọi vi phạm hành chính đều phải lập biên bản'], 0, 'Mỗi hành vi vi phạm hành chính chỉ bị xử phạt một lần.'),
+      q(90, 'c2', 'Xử phạt vi phạm hành chính không lập biên bản được áp dụng trong trường hợp nào?', ['Phạt tiền đến 1.000.000 đồng đối với cá nhân', 'Cảnh cáo hoặc phạt tiền đến 250.000 đồng đối với cá nhân, 500.000 đồng đối với tổ chức', 'Tước giấy phép, chứng chỉ hành nghề', 'Tịch thu tang vật, phương tiện vi phạm'], 1, 'Xử phạt không lập biên bản áp dụng cho cảnh cáo hoặc phạt tiền đến 250.000đ (cá nhân) / 500.000đ (tổ chức).'),
+      q(91, 'c2', 'Mức phạt tiền tối thiểu trong xử phạt vi phạm hành chính đối với cá nhân là:', ['10.000 đồng', '100.000 đồng', '50.000 đồng', '200.000 đồng'], 2, 'Mức phạt tiền tối thiểu trong xử phạt VPHC là 50.000 đồng.'),
+      q(92, 'c2', 'Hình thức xử phạt nào sau đây chỉ được áp dụng là hình thức xử phạt chính?', ['Cảnh cáo', 'Tịch thu tang vật, phương tiện vi phạm hành chính', 'Tước quyền sử dụng giấy phép, chứng chỉ hành nghề có thời hạn', 'Đình chỉ hoạt động có thời hạn'], 0, 'Cảnh cáo và phạt tiền chỉ được quy định là hình thức xử phạt chính.'),
+      q(93, 'c2', 'Khẳng định nào sau đây về hình thức xử phạt bổ sung là đúng?', ['Có thể áp dụng độc lập', 'Chỉ được áp dụng kèm theo hình thức xử phạt chính', 'Chỉ áp dụng với tổ chức', 'Thay thế cho hình thức xử phạt chính'], 1, 'Hình thức xử phạt bổ sung không thể áp dụng độc lập mà phải kèm theo hình thức xử phạt chính.'),
+      q(94, 'c2', 'Học sinh M (15 tuổi) cố ý dùng sơn vẽ bậy lên tường trụ sở UBND xã, hành vi chưa đến mức truy cứu trách nhiệm hình sự. Hình thức xử phạt áp dụng với M là:', ['Phạt tiền', 'Trục xuất', 'Cảnh cáo', 'Không bị xử phạt'], 2, 'Người từ đủ 14 đến dưới 16 tuổi thực hiện VPHC với lỗi cố ý chỉ bị áp dụng hình thức cảnh cáo, không phạt tiền.'),
+
+      // ==================== CHƯƠNG 3 (Câu 95–130) ====================
+      q(95, 'c3', 'Khả năng khai thác tính năng, công năng, hưởng hoa lợi, lợi tức từ tài sản là nội dung của:', ['Quyền sở hữu', 'Quyền chiếm hữu', 'Quyền sử dụng', 'Quyền định đoạt'], 2, 'Quyền sử dụng là quyền khai thác công dụng, hưởng hoa lợi, lợi tức từ tài sản.'),
+      q(96, 'c3', 'Sinh viên A thuê một phòng trọ với giá 2 triệu đồng/1 tháng để ở tiện cho việc đi học. A phát sinh quyền nào đối với căn phòng trên?', ['Quyền sở hữu', 'Quyền chiếm hữu, sử dụng', 'Quyền sử dụng, định đoạt', 'Quyền chiếm hữu, định đoạt'], 1, 'Người thuê phòng có quyền chiếm hữu (nắm giữ) và sử dụng (ở), không có quyền định đoạt (bán, hủy).'),
+      q(97, 'c3', 'Quyền nào sau đây KHÔNG thuộc quyền sở hữu:', ['Quyền sử dụng', 'Quyền định đoạt', 'Quyền chiếm hữu', 'Quyền quyết định'], 3, 'Quyền sở hữu bao gồm 3 quyền năng: chiếm hữu, sử dụng và định đoạt.'),
+      q(98, 'c3', 'Tài sản nào thuộc sở hữu toàn dân:', ['Đất đai và tài nguyên thiên nhiên', 'Tài nguyên nước', 'Nguồn lợi thủy sản tự nhiên', 'Cả 3 đáp án trên'], 3, 'Điều 53 Hiến pháp 2013 quy định đất đai, tài nguyên nước, khoáng sản, nguồn lợi tự nhiên thuộc sở hữu toàn dân.'),
+      q(99, 'c3', 'Quyền sở hữu bao gồm những quyền nào?', ['Quyền chiếm hữu, quyền sử dụng, quyền thừa kế', 'Quyền sử dụng, quyền định đoạt, quyền quyết định', 'Quyền chiếm hữu, quyền sử dụng, quyền định đoạt', 'Quyền chiếm hữu, quyền khai thác, quyền chuyển nhượng'], 2, 'Ba quyền năng của chủ sở hữu là chiếm hữu, sử dụng và định đoạt.'),
+      q(100, 'c3', 'Ông T bán chiếc xe máy của mình cho người khác. Ông T đã thực hiện quyền nào?', ['Quyền chiếm hữu', 'Quyền định đoạt', 'Quyền sử dụng', 'Quyền quản lý'], 1, 'Bán, tặng cho, tiêu hủy hoặc từ bỏ tài sản là thực hiện quyền định đoạt.'),
+      q(101, 'c3', 'Quyền chiếm hữu là:', ['Quyền khai thác công dụng, hưởng hoa lợi, lợi tức từ tài sản', 'Quyền chuyển giao quyền sở hữu tài sản cho người khác', 'Quyền nắm giữ, chi phối tài sản một cách trực tiếp hoặc gián tiếp', 'Quyền tiêu hủy tài sản'], 2, 'Chiếm hữu là việc nắm giữ, chi phối tài sản của chủ thể.'),
+      q(102, 'c3', 'Hai anh em cùng góp tiền mua chung một mảnh đất, mỗi người góp 50%. Đây là hình thức:', ['Sở hữu chung theo phần', 'Sở hữu toàn dân', 'Sở hữu riêng', 'Sở hữu chung hợp nhất'], 0, 'Sở hữu chung theo phần là khi phần quyền sở hữu của mỗi chủ sở hữu được xác định rõ (50%).'),
+      q(103, 'c3', '"Hợp đồng dân sự là sự thỏa thuận giữa các bên về việc xác lập, thay đổi hoặc chấm dứt ...". Điền cụm từ chính xác vào dấu ba chấm:', ['Năng lực hành vi', 'Quyền và nghĩa vụ dân sự', 'Năng lực pháp luật', 'Trách nhiệm pháp lý'], 1, 'Điều 385 BLDS 2015: Hợp đồng là sự thỏa thuận về việc xác lập, thay đổi hoặc chấm dứt quyền, nghĩa vụ dân sự.'),
+      q(104, 'c3', 'Sinh viên A 20 tuổi, phát triển bình thường, mua lại xe máy của B để đi học. Hoạt động mua bán giữa A và B hình thành loại hợp đồng:', ['Dân sự', 'Thương mại', 'Lao động', 'Kinh tế'], 0, 'Mua bán tài sản phục vụ sinh hoạt cá nhân là hợp đồng dân sự.'),
+      q(105, 'c3', 'Cháu Linh 10 tuổi, mang laptop bán cho hiệu cầm đồ (thỏa thuận miệng) được 3 triệu để lấy tiền chơi game. Hợp đồng trên vi phạm điều kiện về:', ['Chủ thể', 'Nguyên tắc tự nguyện', 'Hình thức', 'Cả 3 đáp án trên'], 0, 'Người 10 tuổi không được tự mình xác lập giao dịch có giá trị lớn mà không có sự đồng ý của người đại diện theo pháp luật -> vi phạm điều kiện về chủ thể.'),
+      q(106, 'c3', 'Anh H ký hợp đồng thuê căn hộ chung cư số 1102 tòa nhà CT1 Khu đô thị Mỹ Đình của anh B trong thời gian từ 1/1/2020 đến 1/1/2023. Đối tượng của hợp đồng này là:', ['Căn hộ chung cư số 1102.', 'Giá cả thuê căn hộ chung cư.', 'Quyền nghĩa vụ của hai bên.', 'Hai bên H và B.'], 0, 'Đối tượng của hợp đồng thuê nhà là tài sản (căn hộ chung cư số 1102).'),
+      q(107, 'c3', 'Hợp đồng dân sự có hiệu lực khi thỏa mãn điều kiện nào:', ['Hình thức hợp đồng phù hợp với quy định của pháp luật', 'Mục đích và nội dung của hợp đồng không trái pháp luật và trái đạo đức xã hội', 'Chủ thể tham gia hợp đồng có năng lực hành vi dân sự và hoàn toàn tự nguyện tham gia hợp đồng', 'Cả 3 đáp án trên'], 3, 'Điều 117 BLDS 2015 quy định đầy đủ các điều kiện có hiệu lực này.'),
+      q(108, 'c3', 'Hợp đồng dân sự có thể được giao kết bằng hình thức nào:', ['Văn bản', 'Lời nói', 'Hành vi', 'Cả 3 đáp án trên'], 3, 'Hợp đồng dân sự có thể giao kết bằng lời nói, văn bản hoặc hành vi cụ thể.'),
+      q(109, 'c3', 'A 20 tuổi (có năng lực hành vi dân sự) mua nước ở máy bán hàng tự động. Hợp đồng dân sự này được A giao kết bằng hình thức:', ['Hành vi', 'Lời nói', 'Văn bản', 'Cả 3 đáp án đều sai'], 0, 'Bỏ tiền và bấm chọn nước là giao kết hợp đồng bằng hành vi cụ thể.'),
+      q(110, 'c3', 'Bà Oanh và Bà Yến là hai chị em ruột, vì tin nhau nên Bà Oanh bán một căn nhà cho bà Yến trị giá 2 tỷ đồng mà không ký kết hợp đồng bằng văn bản. Tòa án tuyên hợp đồng vô hiệu vì vi phạm điều kiện:', ['Nguyên tắc của hợp đồng', 'Mục đích và nội dung của hợp đồng', 'Chủ thể của hợp đồng', 'Hình thức của hợp đồng'], 3, 'Hợp đồng mua bán nhà ở bắt buộc phải lập thành văn bản (có công chứng/chứng thực).'),
+      q(111, 'c3', 'Người từ đủ 6 tuổi đến chưa đủ 15 tuổi được tự mình xác lập, thực hiện giao dịch dân sự nào?', ['Mọi giao dịch dân sự', 'Giao dịch phục vụ nhu cầu sinh hoạt hằng ngày phù hợp với lứa tuổi', 'Giao dịch liên quan đến bất động sản', 'Không được xác lập bất kỳ giao dịch nào'], 1, 'Trẻ từ 6 đến dưới 15 tuổi chỉ được tự xác lập giao dịch phục vụ nhu cầu sinh hoạt hằng ngày phù hợp lứa tuổi.'),
+      q(112, 'c3', 'Bạn H (16 tuổi) muốn tự mình bán chiếc xe máy (tài sản phải đăng ký) đứng tên H. Theo Bộ luật Dân sự, giao dịch này:', ['H được tự mình thực hiện vì đã đủ 15 tuổi', 'Bị cấm tuyệt đối', 'Phải được người đại diện theo pháp luật đồng ý', 'Chỉ cần có người làm chứng'], 2, 'Người từ đủ 15 đến dưới 18 tuổi khi giao dịch bất động sản hoặc động sản phải đăng ký phải được người đại diện đồng ý.'),
+      q(113, 'c3', 'Người để lại thừa kế là:', ['Mọi tổ chức, cá nhân khi tổ chức chấm dứt hoạt động hoặc khi cá nhân chết', 'Cá nhân chết và có để lại tài sản', 'Tổ chức kinh tế khi bị giải thể hoặc phá sản', 'Cả ba đáp án trên'], 1, 'Chỉ cá nhân mới có thể là người để lại thừa kế (khi chết và có tài sản để lại).'),
+      q(114, 'c3', 'Những người thừa kế không phụ thuộc vào nội dung của di chúc:', ['Cha, mẹ, vợ (chồng) của người chết', 'Con chưa thành niên', 'Con đã thành niên nhưng mất khả năng lao động', 'Cả 3 đáp án trên'], 3, 'Theo Điều 644 BLDS 2015, cả 3 nhóm trên đều được hưởng ít nhất 2/3 suất thừa kế theo pháp luật.'),
+      q(115, 'c3', 'Ông Chanh có vợ là bà Mơ và hai con gái là Đào (20 tuổi, có khả năng lao động) và Mận (12 tuổi). Ông Chanh chết để lại toàn bộ tài sản cho cô Cam. Ai được hưởng thừa kế không phụ thuộc di chúc?', ['Mơ, Đào, Mận', 'Mơ và Mận', 'Quất, Mơ, Mận', 'Mơ, Đào, Mận, Cam'], 1, 'Đào đã thành niên và có khả năng lao động nên không thuộc diện này; chỉ vợ (Mơ) và con chưa thành niên (Mận) được hưởng.'),
+      q(116, 'c3', 'Con dâu được hưởng thừa kế của mẹ chồng theo:', ['Hàng thừa kế thứ nhất', 'Hàng thừa kế thứ hai', 'Hàng thừa kế thứ ba', 'Sự chỉ định của mẹ chồng trong di chúc hợp pháp'], 3, 'Con dâu không thuộc bất kỳ hàng thừa kế theo pháp luật nào của mẹ chồng, chỉ được hưởng theo di chúc.'),
+      q(117, 'c3', 'Thời điểm mở thừa kế là:', ['Thời điểm người có tài sản chết', 'Thời điểm lập di chúc', 'Thời điểm chia di sản', 'Thời điểm công chứng di chúc'], 0, 'Thời điểm mở thừa kế là thời điểm người có tài sản chết.'),
+      q(118, 'c3', 'Hàng thừa kế thứ nhất gồm:', ['Ông nội, bà nội, ông ngoại, bà ngoại, anh chị em ruột của người chết', 'Vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết', 'Cụ nội, cụ ngoại, bác, chú, cậu, cô, dì ruột của người chết', 'Vợ, chồng, con dâu, con rể của người chết'], 1, 'Hàng thứ nhất gồm vợ/chồng, cha mẹ đẻ/nuôi và con đẻ/nuôi.'),
+      q(119, 'c3', 'Anh ruột của người chết thuộc hàng thừa kế thứ mấy?', ['Hàng thứ nhất', 'Hàng thứ ba', 'Hàng thứ hai', 'Không thuộc hàng thừa kế nào'], 2, 'Anh, chị, em ruột của người chết thuộc hàng thừa kế thứ hai.'),
+      q(120, 'c3', 'Người thừa kế không phụ thuộc vào nội dung di chúc được hưởng phần di sản bằng:', ['2/3 suất của một người thừa kế theo pháp luật', '1/2 suất của một người thừa kế theo pháp luật', 'Toàn bộ suất của một người thừa kế theo pháp luật', '1/3 suất của một người thừa kế theo pháp luật'], 0, 'Họ được hưởng phần di sản bằng 2/3 suất của một người thừa kế theo pháp luật.'),
+      q(121, 'c3', 'Ông A có con là B; B có con là C. B chết trước ông A. Khi ông A chết không để lại di chúc, C được hưởng phần di sản mà B được hưởng nếu còn sống. Đây là trường hợp:', ['Thừa kế theo di chúc', 'Thừa kế thế vị', 'Hàng thừa kế thứ hai', 'Di tặng'], 1, 'Cháu thay thế cha/mẹ đã chết trước ông/bà để nhận thừa kế gọi là thừa kế thế vị.'),
+      q(122, 'c3', 'Di chúc miệng được coi là hợp pháp khi người di chúc thể hiện ý chí cuối cùng trước mặt ít nhất:', ['1 người làm chứng', '3 người làm chứng', '2 người làm chứng', '4 người làm chứng'], 2, 'Di chúc miệng cần ít nhất 2 người làm chứng ghi chép lại và công chứng/chứng thực trong 5 ngày làm việc.'),
+      q(123, 'c3', 'Trong Luật Tố tụng dân sự, thủ tục đặc biệt để tòa án xét lại bản án, quyết định đã có hiệu lực pháp luật bị kháng nghị là:', ['Xét xử sơ thẩm', 'Xét xử phúc thẩm', 'Giám đốc thẩm và tái thẩm', 'Cả 3 đáp án trên'], 2, 'Giám đốc thẩm và tái thẩm là thủ tục đặc biệt xem xét lại bản án đã có hiệu lực pháp luật.'),
+      q(124, 'c3', 'Bà A đã làm đơn khởi kiện ông B vì đã thực hiện không đúng nghĩa vụ theo hợp đồng gây thiệt hại nghiêm trọng cho bà. Vụ án trên được giải quyết theo thủ tục nào?', ['Tố tụng dân sự', 'Tố tụng hình sự', 'Tố tụng hành chính', 'Cả ba đáp án trên'], 0, 'Tranh chấp hợp đồng được giải quyết theo thủ tục tố tụng dân sự.'),
+      q(125, 'c3', 'Tái thẩm và giám đốc thẩm là thủ tục đặc biệt để xét lại:', ['Bản án, quyết định của tòa phúc thẩm chưa có hiệu lực pháp luật', 'Bản án, quyết định của tòa sơ thẩm chưa có hiệu lực pháp luật', 'Bản án, quyết định của tòa án đã có hiệu lực pháp luật', 'Cả 3 đáp án trên'], 2, 'Áp dụng đối với bản án, quyết định đã có hiệu lực pháp luật.'),
+      q(126, 'c3', 'Ông M làm đơn khởi kiện B vì B vi phạm nghĩa vụ thanh toán trong hợp đồng dân sự. Sau khi tòa án thụ lý vụ án, M có thể thực hiện quyền nào dưới đây?', ['Rút đơn khởi kiện', 'Thay đổi yêu cầu trong đơn khởi kiện', 'Bổ sung yêu cầu trong đơn khởi kiện', 'Cả 03 đáp án trên'], 3, 'Nguyên đơn có quyền rút, thay đổi hoặc bổ sung yêu cầu khởi kiện.'),
+      q(127, 'c3', 'Trong tố tụng dân sự, Hội đồng xét xử sơ thẩm thông thường gồm:', ['1 Thẩm phán và 2 Hội thẩm nhân dân', '3 Thẩm phán', '2 Thẩm phán và 1 Hội thẩm nhân dân', '1 Thẩm phán'], 0, 'Hội đồng xét xử sơ thẩm thông thường gồm 1 Thẩm phán và 2 Hội thẩm nhân dân.'),
+      q(128, 'c3', 'Hội đồng xét xử phúc thẩm vụ án dân sự gồm:', ['1 Thẩm phán và 2 Hội thẩm nhân dân', '3 Thẩm phán', '2 Thẩm phán và 3 Hội thẩm nhân dân', '5 Thẩm phán'], 1, 'Hội đồng xét xử phúc thẩm gồm 3 Thẩm phán.'),
+      q(129, 'c3', 'Bản án phúc thẩm có hiệu lực pháp luật kể từ:', ['Sau 15 ngày kể từ ngày tuyên án', 'Sau 30 ngày kể từ ngày tuyên án', 'Ngày tuyên án', 'Ngày giao bản án cho đương sự'], 2, 'Bản án phúc thẩm có hiệu lực pháp luật ngay từ ngày tuyên án.'),
+      q(130, 'c3', 'Trong vụ án dân sự, hòa giải thành tại Tòa án, hết thời hạn bao nhiêu ngày mà không có đương sự nào thay đổi ý kiến thì Thẩm phán ra quyết định công nhận sự thỏa thuận của các đương sự?', ['3 ngày', '5 ngày', '10 ngày', '7 ngày'], 3, 'Thời hạn là 07 ngày kể từ ngày lập biên bản hòa giải thành.'),
+
+      // ==================== CHƯƠNG 4 (Câu 131–164) ====================
+      q(131, 'c4', 'Cá nhân nào không phải là chủ thể của tội phạm:', ['Người già trên 75 tuổi', 'Người bị tâm thần', 'Phụ nữ đang mang thai', 'Cả 3 chủ thể trên'], 1, 'Người bị bệnh tâm thần làm mất khả năng nhận thức, điều khiển hành vi thì không có năng lực trách nhiệm hình sự.'),
+      q(132, 'c4', 'Nội dung nào KHÔNG phải là dấu hiệu của tội phạm?', ['Là hành vi không nguy hiểm cho xã hội', 'Là hành vi có lỗi', 'Phải được quy định trong Bộ luật hình sự', 'Phải bị áp dụng hình phạt'], 0, 'Tội phạm bắt buộc phải là hành vi nguy hiểm cho xã hội.'),
+      q(133, 'c4', 'A (20 tuổi, có năng lực hành vi), lái xe quá tốc độ do nghĩ rằng đường vắng không thể gây tai nạn, nhưng không may đâm phải người qua đường. Lỗi của A thuộc loại:', ['Cố ý trực tiếp', 'Cố ý gián tiếp', 'Vô ý do cẩu thả', 'Vô ý do quá tự tin'], 3, 'A thấy trước hậu quả có thể xảy ra nhưng tự tin rằng nó sẽ không xảy ra (hoặc ngăn ngừa được) -> vô ý vì quá tự tin.'),
+      q(134, 'c4', 'Tội phạm là hành vi nguy hiểm cho xã hội được quy định trong:', ['Bộ luật Hình sự', 'Bộ luật Dân sự', 'Luật Xử lý vi phạm hành chính', 'Bộ luật Tố tụng hình sự'], 0, 'Chỉ Bộ luật Hình sự mới quy định về tội phạm và hình phạt.'),
+      q(135, 'c4', 'Người từ đủ bao nhiêu tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm (trừ trường hợp luật có quy định khác)?', ['Đủ 14 tuổi', 'Đủ 18 tuổi', 'Đủ 16 tuổi', 'Đủ 15 tuổi'], 2, 'Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm.'),
+      q(136, 'c4', 'Người từ đủ 14 tuổi đến dưới 16 tuổi chỉ phải chịu trách nhiệm hình sự về:', ['Tội phạm rất nghiêm trọng, đặc biệt nghiêm trọng thuộc các tội do Bộ luật Hình sự liệt kê', 'Mọi tội phạm', 'Tội phạm ít nghiêm trọng', 'Tội phạm nghiêm trọng do cố ý'], 0, 'Điều 12 BLHS 2015 quy định danh sách các tội rất nghiêm trọng, đặc biệt nghiêm trọng mà người 14–16 tuổi phải chịu TNHS.'),
+      q(137, 'c4', 'Ngoài cá nhân, chủ thể nào còn có thể phải chịu trách nhiệm hình sự theo Bộ luật Hình sự 2015?', ['Cơ quan nhà nước', 'Tổ chức chính trị – xã hội', 'Pháp nhân thương mại', 'Đơn vị sự nghiệp công lập'], 2, 'BLHS 2015 lần đầu bổ sung trách nhiệm hình sự đối với pháp nhân thương mại.'),
+      q(138, 'c4', 'Người phạm tội nhận thức rõ hành vi của mình là nguy hiểm cho xã hội, thấy trước hậu quả và mong muốn hậu quả xảy ra. Đây là lỗi:', ['Cố ý trực tiếp', 'Cố ý gián tiếp', 'Vô ý vì quá tự tin', 'Vô ý do cẩu thả'], 0, 'Mong muốn hậu quả xảy ra là dấu hiệu đặc trưng của lỗi cố ý trực tiếp.'),
+      q(139, 'c4', 'Người phạm tội thấy trước hậu quả có thể xảy ra, tuy không mong muốn nhưng vẫn có ý thức để mặc cho hậu quả xảy ra. Đây là lỗi:', ['Cố ý trực tiếp', 'Vô ý vì quá tự tin', 'Cố ý gián tiếp', 'Vô ý do cẩu thả'], 2, '"Để mặc cho hậu quả xảy ra" là dấu hiệu phân biệt lỗi cố ý gián tiếp.'),
+      q(140, 'c4', '10 năm là thời hiệu truy cứu trách nhiệm hình sự đối với loại tội:', ['Ít nghiêm trọng', 'Nghiêm trọng', 'Rất nghiêm trọng', 'Đặc biệt nghiêm trọng'], 1, 'Thời hiệu truy cứu TNHS: ít nghiêm trọng 5 năm, nghiêm trọng 10 năm, rất nghiêm trọng 15 năm, đặc biệt nghiêm trọng 20 năm.'),
+      q(141, 'c4', 'A trộm cắp tài sản của B trị giá 20 triệu, khung hình phạt tù từ 6 tháng đến 3 năm. Tội A thực hiện thuộc loại:', ['Ít nghiêm trọng', 'Nghiêm trọng', 'Rất nghiêm trọng', 'Đặc biệt nghiêm trọng'], 0, 'Mức cao nhất của khung hình phạt đến 3 năm tù -> tội phạm ít nghiêm trọng.'),
+      q(142, 'c4', 'Bộ luật Hình sự quy định: "Phạm tội gây thương tích... từ 31% đến 60%, thì bị phạt tù từ 04 năm đến 07 năm." Tội phạm trên thuộc loại:', ['Ít nghiêm trọng', 'Nghiêm trọng', 'Rất nghiêm trọng', 'Đặc biệt nghiêm trọng'], 1, 'Mức cao nhất của khung hình phạt từ trên 3 năm đến 7 năm tù -> tội phạm nghiêm trọng.'),
+      q(143, 'c4', 'Tội phạm có mức cao nhất của khung hình phạt là phạt tiền, cải tạo không giam giữ hoặc phạt tù đến 03 năm thuộc loại:', ['Tội phạm nghiêm trọng', 'Tội phạm rất nghiêm trọng', 'Tội phạm đặc biệt nghiêm trọng', 'Tội phạm ít nghiêm trọng'], 3, 'Đây là định nghĩa tội phạm ít nghiêm trọng theo Điều 9 BLHS 2015.'),
+      q(144, 'c4', 'Tội phạm có mức cao nhất của khung hình phạt từ trên 07 năm đến 15 năm tù thuộc loại:', ['Tội phạm rất nghiêm trọng', 'Tội phạm nghiêm trọng', 'Tội phạm ít nghiêm trọng', 'Tội phạm đặc biệt nghiêm trọng'], 0, 'Khung trên 7 năm đến 15 năm tù là tội phạm rất nghiêm trọng.'),
+      q(145, 'c4', 'Tội phạm có mức cao nhất của khung hình phạt từ trên 15 năm đến 20 năm tù, tù chung thân hoặc tử hình thuộc loại:', ['Tội phạm rất nghiêm trọng', 'Tội phạm đặc biệt nghiêm trọng', 'Tội phạm nghiêm trọng', 'Tội phạm ít nghiêm trọng'], 1, 'Đây là định nghĩa tội phạm đặc biệt nghiêm trọng.'),
+      q(146, 'c4', 'Hình phạt nào KHÔNG là hình phạt chính trong Bộ luật Hình sự?', ['Phạt tiền', 'Cải tạo không giam giữ', 'Tước một số quyền công dân', 'Tù có thời hạn'], 2, 'Tước một số quyền công dân là hình phạt bổ sung.'),
+      q(147, 'c4', 'Hình phạt nào sau đây là hình phạt chính:', ['Cấm cư trú', 'Cải tạo không giam giữ', 'Tịch thu tài sản', 'Tước một số quyền công dân'], 1, 'Cải tạo không giam giữ là hình phạt chính đối với người phạm tội.'),
+      q(148, 'c4', 'Quang (15 tuổi) nhặt được quả lựu đạn ném vào tường nhà hàng xóm làm chết 3 người. Mức phạt tù cao nhất tòa án có thể áp dụng với Quang là:', ['18 năm tù', '15 năm tù', 'Tù chung thân', '12 năm tù'], 3, 'Người từ đủ 14 đến dưới 16 tuổi phạm tội có mức phạt chung thân hoặc tử hình thì mức tối đa là 12 năm tù.'),
+      q(149, 'c4', 'Mức cao nhất của khung hình phạt đối với tội phạm nghiêm trọng là:', ['Từ trên 7 năm tù đến 15 năm tù', 'Từ trên 10 năm tù', 'Từ trên 3 năm đến 7 năm tù', '10 năm tù'], 2, 'Tội phạm nghiêm trọng có mức cao nhất từ trên 3 năm đến 7 năm tù.'),
+      q(150, 'c4', 'Hình phạt nào KHÔNG là hình phạt chính trong Bộ luật Hình sự:', ['Cảnh cáo', 'Cấm cư trú', 'Tử hình', 'Tù có thời hạn'], 1, 'Cấm cư trú là hình phạt bổ sung.'),
+      q(151, 'c4', 'Đáp án nào sau đây KHÔNG phải đặc điểm của hình phạt:', ['Biện pháp cưỡng chế nghiêm khắc nhất của nhà nước', 'Áp dụng theo một trình tự riêng biệt', 'Mang tính nhân đạo', 'Được áp dụng cho tất cả cá nhân hoặc tổ chức vi phạm pháp luật'], 3, 'Hình phạt chỉ áp dụng cho người hoặc pháp nhân thương mại phạm tội, không áp dụng cho mọi vi phạm pháp luật.'),
+      q(152, 'c4', 'Hình phạt nào sau đây là hình phạt bổ sung đối với người phạm tội?', ['Cảnh cáo', 'Cải tạo không giam giữ', 'Quản chế', 'Tù có thời hạn'], 2, 'Quản chế là hình phạt bổ sung.'),
+      q(153, 'c4', 'Hình phạt tù có thời hạn đối với người phạm một tội có mức tối thiểu và tối đa là:', ['Từ 06 tháng đến 15 năm', 'Từ 01 năm đến 30 năm', 'Từ 03 tháng đến 30 năm', 'Từ 03 tháng đến 20 năm'], 3, 'Đối với một tội, tù có thời hạn từ 03 tháng đến 20 năm.'),
+      q(154, 'c4', 'Hình phạt tử hình KHÔNG áp dụng đối với:', ['Người dưới 18 tuổi khi phạm tội', 'Phụ nữ có thai, phụ nữ đang nuôi con dưới 36 tháng tuổi', 'Người đủ 75 tuổi trở lên khi phạm tội hoặc khi xét xử', 'Cả 3 đáp án trên'], 3, 'Điều 40 BLHS 2015 quy định không áp dụng tử hình cho cả 3 nhóm đối tượng này.'),
+      q(155, 'c4', 'Người bị kết án cải tạo không giam giữ bị khấu trừ một phần thu nhập từ:', ['5% đến 20% để sung quỹ nhà nước', '1% đến 5% để sung quỹ nhà nước', '20% đến 30% để sung quỹ nhà nước', '10% đến 50% để sung quỹ nhà nước'], 0, 'Tòa án có thể quyết định khấu trừ từ 5% đến 20% thu nhập để sung quỹ nhà nước.'),
+      q(156, 'c4', 'Hình phạt nào sau đây KHÔNG được áp dụng đối với người dưới 18 tuổi phạm tội?', ['Cảnh cáo', 'Phạt tiền', 'Tù có thời hạn', 'Tù chung thân'], 3, 'Không áp dụng tù chung thân và tử hình đối với người dưới 18 tuổi phạm tội.'),
+      q(157, 'c4', 'Người từ đủ 16 tuổi đến dưới 18 tuổi phạm tội mà điều luật quy định hình phạt tù chung thân hoặc tử hình thì mức hình phạt cao nhất được áp dụng là:', ['12 năm tù', '18 năm tù', '15 năm tù', '20 năm tù'], 1, 'Người 16 đến dưới 18 tuổi: mức cao nhất không quá 18 năm tù.'),
+      q(158, 'c4', 'Hình phạt chính áp dụng đối với pháp nhân thương mại phạm tội gồm:', ['Phạt tiền, đình chỉ hoạt động có thời hạn, đình chỉ hoạt động vĩnh viễn', 'Cảnh cáo, cải tạo không giam giữ, tù có thời hạn', 'Phạt tiền, trục xuất, tử hình', 'Cảnh cáo, quản chế, cấm cư trú'], 0, 'Pháp nhân thương mại chỉ chịu 3 hình phạt chính: phạt tiền, đình chỉ hoạt động có thời hạn, đình chỉ hoạt động vĩnh viễn.'),
+      q(159, 'c4', 'Thời hiệu truy cứu trách nhiệm hình sự đối với tội phạm ít nghiêm trọng là:', ['10 năm', '15 năm', '5 năm', '20 năm'], 2, 'Tội phạm ít nghiêm trọng có thời hiệu truy cứu TNHS là 5 năm.'),
+      q(160, 'c4', 'Ông N bị tuyên án tù chung thân và đã chấp hành án được 7 năm thì A ra đầu thú khai nhận A mới là thủ phạm. Tòa án giải quyết vụ việc trên theo thủ tục nào:', ['Giám đốc thẩm', 'Phúc thẩm', 'Sơ thẩm', 'Tái thẩm'], 3, 'Tình tiết mới làm thay đổi cơ bản nội dung bản án đã có hiệu lực pháp luật -> thủ tục tái thẩm.'),
+      q(161, 'c4', 'Các giai đoạn của tố tụng hình sự được sắp xếp theo trình tự nào?', ['Điều tra – khởi tố – truy tố – xét xử', 'Khởi tố – điều tra – truy tố – xét xử – thi hành án', 'Truy tố – khởi tố – điều tra – xét xử', 'Khởi tố – truy tố – điều tra – xét xử'], 1, 'Trình tự chuẩn: Khởi tố -> Điều tra -> Truy tố -> Xét xử -> Thi hành án.'),
+      q(162, 'c4', 'Cơ quan nào có thẩm quyền quyết định truy tố bị can ra trước Tòa án bằng bản cáo trạng?', ['Cơ quan điều tra', 'Tòa án nhân dân', 'Viện kiểm sát nhân dân', 'Ủy ban nhân dân'], 2, 'Viện kiểm sát nhân dân quyết định truy tố bị can ra trước Tòa án bằng bản cáo trạng.'),
+      q(163, 'c4', 'Trong tố tụng hình sự, Tòa án cấp trên xét xử phúc thẩm vụ án khi:', ['Bản án, quyết định sơ thẩm chưa có hiệu lực pháp luật bị kháng cáo, kháng nghị', 'Bản án sơ thẩm đã có hiệu lực pháp luật', 'Phát hiện tình tiết mới sau khi bản án có hiệu lực', 'Bị cáo xin giảm án sau khi đã chấp hành xong hình phạt'], 0, 'Xét xử phúc thẩm là xét lại bản án sơ thẩm chưa có hiệu lực bị kháng cáo, kháng nghị.'),
+      q(164, 'c4', 'Hội đồng xét xử sơ thẩm vụ án hình sự thông thường gồm:', ['3 Thẩm phán', '1 Thẩm phán và 2 Hội thẩm', '1 Thẩm phán', '2 Thẩm phán và 1 Hội thẩm'], 1, 'Hội đồng xét xử sơ thẩm vụ án hình sự thông thường gồm 1 Thẩm phán và 2 Hội thẩm nhân dân.')
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY_PREFIX = 'pldc_vnua_v2_';
+
+    window.state = {
+      view: 'home', // home | exam | practice | result | history | manage
+      userCode: getInitialUserCode(),
+      chapters: loadLocal('chapters', DEFAULT_CHAPTERS),
+      questions: loadLocal('questions', DEFAULT_QUESTIONS),
+      progress: {}, // { [chapterId]: { bestScore, bestPercent, completedCount, totalAttempts } }
+      history: [],  // array of exam results
+      // Active session
+      setupChapterId: null,
+      exam: null,
+      practice: null,
+      lastResult: null,
+      manageFilter: 'all',
+      manageSearch: '',
+      editingQuestionId: null
+    };
+
+    function getInitialUserCode() {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get('user');
+      if (fromUrl && fromUrl.trim()) {
+        const cleaned = fromUrl.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+        localStorage.setItem(STORAGE_KEY_PREFIX + 'active_user', cleaned);
+        return cleaned;
+      }
+      return localStorage.getItem(STORAGE_KEY_PREFIX + 'active_user') || 'khach_vnua';
+    }
+
+    function loadLocal(key, fallback) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PREFIX + key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveLocal(key, val) {
+      try {
+        localStorage.setItem(STORAGE_KEY_PREFIX + key, JSON.stringify(val));
+      } catch (e) {
+        console.warn('localStorage save error:', e);
+      }
+    }
+
+    function loadUserLocal(userCode) {
+      const data = loadLocal('user_' + userCode, { progress: {}, history: [] });
+      state.progress = data.progress || {};
+      state.history = data.history || [];
+    }
+
+    function saveUserData() {
+      saveLocal('user_' + state.userCode, {
+        progress: state.progress,
+        history: state.history
+      });
+      if (window.cloudSync && window.cloudSync.enabled) {
+        window.cloudSync.save(state.userCode, {
+          progress: state.progress,
+          history: state.history
+        });
+      }
+    }
+
+    window.loadUserDataFromCloud = async function(userCode) {
+      if (!window.cloudSync || !window.cloudSync.enabled) return;
+      const cloudData = await window.cloudSync.load(userCode);
+      if (cloudData) {
+        state.progress = cloudData.progress || {};
+        state.history = cloudData.history || [];
+        saveLocal('user_' + userCode, cloudData);
+        render();
+      }
+    };
+
+    // Initial load of active user
+    loadUserLocal(state.userCode);
+
+    // Theme Initialization
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEY_PREFIX + 'theme') || 'dark';
+      document.documentElement.classList.toggle('dark', saved === 'dark');
+      updateThemeIcon();
+    }
+    window.toggleTheme = function() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEY_PREFIX + 'theme', isDark ? 'dark' : 'light');
+      updateThemeIcon();
+    };
+    function updateThemeIcon() {
+      const icon = document.getElementById('theme-icon');
+      const isDark = document.documentElement.classList.contains('dark');
+      if (icon) icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+
+    // Fisher-Yates Shuffle (Never mutates original array)
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleQuestion(question) {
+      return {
+        ...question,
+        shuffledOptions: shuffleArray(question.options)
+      };
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function getChapterName(id) {
+      if (id === 'all') return 'Tổng hợp Chương 1 – 4';
+      const ch = state.chapters.find(c => c.id === id);
+      return ch ? ch.name : id;
+    }
+
+    function toast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-800 dark:bg-cyan-600 text-white'
+      };
+      el.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-xl text-sm font-medium shadow-xl pointer-events-auto flex items-center gap-2 fade-in`;
+      el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & TIMER
+    // =========================================================================
+    let examTimerInterval = null;
+    function stopExamTimer() {
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+      }
+    }
+
+    window.navigate = function(view) {
+      if (state.view === 'exam' && view !== 'exam' && view !== 'result') {
+        stopExamTimer();
+      }
+      state.view = view;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    };
+
+    function updateNavActive() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === state.view;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('dark:bg-[#1e293b]', active);
+        btn.classList.toggle('text-cyan-600', active);
+        btn.classList.toggle('dark:text-cyan-400', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('dark:text-slate-400', !active);
+      });
+      const userEl = document.getElementById('header-user-name');
+      if (userEl) userEl.textContent = state.userCode;
+    }
+
+    // =========================================================================
+    // 5. EXAM & PRACTICE ACTIONS
+    // =========================================================================
+    window.openSetupModal = function(chapterId) {
+      const pool = chapterId === 'all'
+        ? state.questions
+        : state.questions.filter(q => q.chapter === chapterId);
+      if (pool.length === 0) {
+        toast('Chương này chưa có câu hỏi nào!', 'error');
+        return;
+      }
+      state.setupChapterId = chapterId;
+      document.getElementById('setup-modal-title').textContent = getChapterName(chapterId);
+      document.getElementById('setup-max-label').textContent = `(tối đa ${pool.length} câu)`;
+      const countInput = document.getElementById('setup-count');
+      countInput.max = pool.length;
+      countInput.value = chapterId === 'all' ? Math.min(50, pool.length) : pool.length;
+      document.getElementById('setup-minutes').value = chapterId === 'all' ? 60 : Math.max(15, Math.ceil(pool.length * 1.1));
+      const modal = document.getElementById('setup-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeSetupModal = function() {
+      const modal = document.getElementById('setup-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.confirmStartExam = function() {
+      const chapterId = state.setupChapterId;
+      const pool = chapterId === 'all'
+        ? state.questions
+        : state.questions.filter(q => q.chapter === chapterId);
+      let count = parseInt(document.getElementById('setup-count').value, 10) || pool.length;
+      count = Math.max(1, Math.min(pool.length, count));
+      let minutes = parseInt(document.getElementById('setup-minutes').value, 10) || 60;
+      minutes = Math.max(1, Math.min(180, minutes));
+
+      const selected = shuffleArray(pool).slice(0, count).map(cloneAndShuffleQuestion);
+      state.exam = {
+        chapterId,
+        title: getChapterName(chapterId),
+        questions: selected,
+        answers: {}, // { [questionId]: optionId }
+        flags: {},   // { [questionId]: true }
+        currentIndex: 0,
+        totalSeconds: minutes * 60,
+        remainingSeconds: minutes * 60,
+        startedAt: Date.now()
+      };
+      closeSetupModal();
+      stopExamTimer();
+      examTimerInterval = setInterval(() => {
+        if (!state.exam || state.view !== 'exam') return;
+        state.exam.remainingSeconds--;
+        const timerEl = document.getElementById('exam-timer');
+        if (timerEl) {
+          timerEl.textContent = formatTime(state.exam.remainingSeconds);
+          if (state.exam.remainingSeconds <= 60) {
+            timerEl.classList.add('text-rose-500', 'animate-pulse');
+          }
+        }
+        if (state.exam.remainingSeconds <= 0) {
+          submitExam(true);
+        }
+      }, 1000);
+      navigate('exam');
+    };
+
+    window.selectExamOption = function(questionId, optionId) {
+      if (!state.exam) return;
+      state.exam.answers[questionId] = optionId;
+      render();
+    };
+
+    window.toggleExamFlag = function(questionId) {
+      if (!state.exam) return;
+      state.exam.flags[questionId] = !state.exam.flags[questionId];
+      render();
+    };
+
+    window.goExamQuestion = function(idx) {
+      if (!state.exam) return;
+      state.exam.currentIndex = Math.max(0, Math.min(state.exam.questions.length - 1, idx));
+      render();
+    };
+
+    window.openConfirmSubmit = function() {
+      if (!state.exam) return;
+      const total = state.exam.questions.length;
+      const answered = Object.keys(state.exam.answers).length;
+      const unanswered = total - answered;
+      document.getElementById('confirm-modal-text').innerHTML =
+        unanswered > 0
+          ? `Bạn đã trả lời <strong>${answered}/${total}</strong> câu. Còn <strong>${unanswered}</strong> câu chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài ngay bây giờ?`
+          : `Bạn đã hoàn thành tất cả <strong>${total}/${total}</strong> câu hỏi. Sẵn sàng nộp bài để xem điểm và giải thích?`;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeConfirmModal = function() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.submitExam = function(isAuto = false) {
+      stopExamTimer();
+      closeConfirmModal();
+      if (!state.exam) return;
+      const ex = state.exam;
+      const timeSpent = Math.max(1, ex.totalSeconds - Math.max(0, ex.remainingSeconds));
+      let correct = 0;
+      const details = ex.questions.map(item => {
+        const chosenId = ex.answers[item.id] || null;
+        const isCorrect = chosenId === item.correctOptionId;
+        if (isCorrect) correct++;
+        return { ...item, chosenId, isCorrect };
+      });
+      const total = ex.questions.length;
+      const percent = Math.round((correct / total) * 100);
+      const score10 = Number(((correct / total) * 10).toFixed(2));
+      const result = {
+        id: 'res_' + Date.now(),
+        chapterId: ex.chapterId,
+        title: ex.title,
+        date: new Date().toISOString(),
+        correct,
+        wrong: total - correct,
+        total,
+        percent,
+        score10,
+        timeSpent,
+        autoSubmitted: isAuto,
+        details
+      };
+      // Update progress & history
+      const prev = state.progress[ex.chapterId] || { bestScore: 0, bestPercent: 0, completedCount: 0, totalAttempts: 0 };
+      state.progress[ex.chapterId] = {
+        bestScore: Math.max(prev.bestScore || 0, score10),
+        bestPercent: Math.max(prev.bestPercent || 0, percent),
+        completedCount: Math.max(prev.completedCount || 0, total),
+        totalAttempts: (prev.totalAttempts || 0) + 1
+      };
+      state.history.unshift({
+        id: result.id,
+        chapterId: result.chapterId,
+        title: result.title,
+        date: result.date,
+        correct: result.correct,
+        total: result.total,
+        percent: result.percent,
+        score10: result.score10,
+        timeSpent: result.timeSpent
+      });
+      saveUserData();
+      state.lastResult = result;
+      toast(isAuto ? 'Hết giờ! Hệ thống đã tự động nộp bài.' : 'Đã nộp bài thành công!', 'success');
+      navigate('result');
+    };
+
+    // Practice Mode
+    window.startPractice = function(chapterId) {
+      const pool = chapterId === 'all'
+        ? state.questions
+        : state.questions.filter(q => q.chapter === chapterId);
+      if (pool.length === 0) {
+        toast('Chương này chưa có câu hỏi nào!', 'error');
+        return;
+      }
+      state.practice = {
+        chapterId,
+        title: getChapterName(chapterId),
+        questions: shuffleArray(pool).map(cloneAndShuffleQuestion),
+        answers: {}, // { [questionId]: optionId }
+        currentIndex: 0
+      };
+      navigate('practice');
+    };
+
+    window.selectPracticeOption = function(questionId, optionId) {
+      if (!state.practice) return;
+      if (state.practice.answers[questionId]) return; // already answered
+      state.practice.answers[questionId] = optionId;
+      // Track completed count gently in progress
+      const chId = state.practice.chapterId;
+      const done = Object.keys(state.practice.answers).length;
+      const prev = state.progress[chId] || { bestScore: 0, bestPercent: 0, completedCount: 0, totalAttempts: 0 };
+      if (done > (prev.completedCount || 0)) {
+        state.progress[chId] = { ...prev, completedCount: done };
+        saveUserData();
+      }
+      render();
+    };
+
+    window.goPracticeQuestion = function(idx) {
+      if (!state.practice) return;
+      state.practice.currentIndex = Math.max(0, Math.min(state.practice.questions.length - 1, idx));
+      render();
+    };
+
+    // =========================================================================
+    // 6. USER PROFILE & SHARE MODALS
+    // =========================================================================
+    window.openUserModal = function() {
+      document.getElementById('user-code-input').value = state.userCode;
+      const m = document.getElementById('user-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    };
+    window.closeUserModal = function() {
+      const m = document.getElementById('user-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    };
+    window.saveUserProfile = async function() {
+      const raw = document.getElementById('user-code-input').value.trim();
+      if (!raw) { toast('Vui lòng nhập mã người dùng!', 'error'); return; }
+      const cleaned = raw.replace(/[^a-zA-Z0-9_-]/g, '_');
+      state.userCode = cleaned;
+      localStorage.setItem(STORAGE_KEY_PREFIX + 'active_user', cleaned);
+      loadUserLocal(cleaned);
+      closeUserModal();
+      toast(`Đã chuyển sang tài khoản: ${cleaned}`, 'success');
+      render();
+      if (window.cloudSync && window.cloudSync.enabled) {
+        await window.loadUserDataFromCloud(cleaned);
+      }
+    };
+
+    window.openShareModal = function() {
+      const baseUrl = window.location.origin + window.location.pathname;
+      document.getElementById('share-url-input').value = baseUrl;
+      document.getElementById('share-user-url-input').value = `${baseUrl}?user=${encodeURIComponent(state.userCode)}`;
+      document.getElementById('share-user-label').textContent = state.userCode;
+      const m = document.getElementById('share-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    };
+    window.closeShareModal = function() {
+      const m = document.getElementById('share-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    };
+    window.copyShareUrl = function(inputId) {
+      const inp = document.getElementById(inputId);
+      inp.select();
+      inp.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        toast('Đã sao chép đường link!', 'success');
+      } catch {
+        toast('Không thể sao chép tự động, vui lòng copy thủ công.', 'error');
+      }
+    };
+
+    // =========================================================================
+    // 7. QUESTION MANAGEMENT (CRUD)
+    // =========================================================================
+    window.setManageFilter = function(val) {
+      state.manageFilter = val;
+      render();
+    };
+    window.setManageSearch = function(val) {
+      state.manageSearch = val;
+      render();
+    };
+    window.startAddQuestion = function() {
+      state.editingQuestionId = 'NEW';
+      render();
+    };
+    window.startEditQuestion = function(id) {
+      state.editingQuestionId = id;
+      render();
+    };
+    window.cancelEditQuestion = function() {
+      state.editingQuestionId = null;
+      render();
+    };
+    window.saveQuestionForm = function(e) {
+      e.preventDefault();
+      const ch = document.getElementById('q-chapter').value;
+      const text = document.getElementById('q-text').value.trim();
+      const o1 = document.getElementById('q-opt-0').value.trim();
+      const o2 = document.getElementById('q-opt-1').value.trim();
+      const o3 = document.getElementById('q-opt-2').value.trim();
+      const o4 = document.getElementById('q-opt-3').value.trim();
+      const correctIdx = parseInt(document.getElementById('q-correct').value, 10);
+      const explanation = document.getElementById('q-exp').value.trim();
+      const status = document.getElementById('q-status').value;
+
+      if (!text || !o1 || !o2 || !o3 || !o4) {
+        toast('Vui lòng điền đầy đủ nội dung câu hỏi và 4 phương án!', 'error');
+        return;
+      }
+
+      if (state.editingQuestionId === 'NEW') {
+        const newId = String(Date.now());
+        state.questions.push(q(newId, ch, text, [o1, o2, o3, o4], correctIdx, explanation, status));
+        toast('Đã thêm câu hỏi mới!', 'success');
+      } else {
+        const idx = state.questions.findIndex(x => x.id === state.editingQuestionId);
+        if (idx !== -1) {
+          state.questions[idx] = q(state.editingQuestionId, ch, text, [o1, o2, o3, o4], correctIdx, explanation, status);
+          toast('Đã cập nhật câu hỏi!', 'success');
+        }
+      }
+      saveLocal('questions', state.questions);
+      state.editingQuestionId = null;
+      render();
+    };
+    window.deleteQuestion = function(id) {
+      state.questions = state.questions.filter(x => x.id !== id);
+      saveLocal('questions', state.questions);
+      toast('Đã xóa câu hỏi.', 'info');
+      render();
+    };
+    window.addNewChapter = function() {
+      const nameInput = document.getElementById('new-chapter-name');
+      const name = nameInput.value.trim();
+      if (!name) { toast('Nhập tên chương mới!', 'error'); return; }
+      const id = 'c_' + Date.now();
+      state.chapters.push({ id, name, shortName: name, desc: 'Chương do người dùng tự thêm.', range: 'Tùy chỉnh' });
+      saveLocal('chapters', state.chapters);
+      nameInput.value = '';
+      toast('Đã thêm chương mới!', 'success');
+      render();
+    };
+
+    // =========================================================================
+    // 8. RENDERING VIEWS
+    // =========================================================================
+    function render() {
+      updateNavActive();
+      const container = document.getElementById('app-view');
+      if (state.view === 'home') container.innerHTML = renderHome();
+      else if (state.view === 'exam') container.innerHTML = renderExam();
+      else if (state.view === 'practice') container.innerHTML = renderPractice();
+      else if (state.view === 'result') container.innerHTML = renderResult();
+      else if (state.view === 'history') container.innerHTML = renderHistory();
+      else if (state.view === 'manage') container.innerHTML = renderManage();
+    }
+
+    function renderHome() {
+      const totalQ = state.questions.length;
+      const totalAttempts = state.history.length;
+      const bestOverall = state.progress['all']?.bestScore ?? (state.history.length ? Math.max(...state.history.map(h => h.score10)) : 0);
+
+      const chapterCards = state.chapters.map(ch => {
+        const count = state.questions.filter(q => q.chapter === ch.id).length;
+        const p = state.progress[ch.id] || { bestScore: 0, bestPercent: 0, completedCount: 0, totalAttempts: 0 };
+        const pct = count > 0 ? Math.min(100, Math.round((p.completedCount / count) * 100)) : 0;
+        const doneLabel = pct >= 100 ? 'Đã hoàn thành' : pct > 0 ? 'Đang ôn tập' : 'Chưa bắt đầu';
+        const doneBadgeClass = pct >= 100
+          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+          : pct > 0
+            ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30'
+            : 'bg-slate-200 dark:bg-slate-700/60 text-slate-600 dark:text-slate-400 border-transparent';
+
+        return `
+          <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:border-cyan-500/40 transition-all flex flex-col">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${doneBadgeClass}">
+                  <span class="w-1.5 h-1.5 rounded-full ${pct >= 100 ? 'bg-emerald-400' : pct > 0 ? 'bg-cyan-400' : 'bg-slate-400'}"></span>
+                  ${doneLabel}
+                </span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-2 leading-snug">${ch.name}</h3>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Điểm cao nhất</div>
+                <div class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">${p.bestScore > 0 ? p.bestScore : '—'}<span class="text-xs font-medium text-slate-400">/10</span></div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1">${ch.desc}</p>
+            <div class="mb-4">
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-500 dark:text-slate-400">${ch.range} • ${count} câu</span>
+                <span class="font-semibold text-cyan-600 dark:text-cyan-400">${pct}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700/80 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-teal-400 transition-all duration-500" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="openSetupModal('${ch.id}')" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-white text-xs sm:text-sm font-semibold shadow-md shadow-cyan-500/20 flex items-center justify-center gap-1.5 transition-all">
+                <i class="fa-solid fa-file-pen"></i> Làm bài tập
+              </button>
+              <button onclick="startPractice('${ch.id}')" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all">
+                <i class="fa-solid fa-book-open-reader text-cyan-500"></i> Luyện tập
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <section class="mb-8">
+          <div class="bg-gradient-to-br from-slate-900 via-[#0f172a] to-cyan-950 dark:from-[#1e293b] dark:via-[#0f172a] dark:to-cyan-950/60 border border-slate-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-semibold mb-3">
+                  <i class="fa-solid fa-graduation-cap"></i> Đề cương VNUA • Chương 1 đến Chương 4
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Hành trình ôn thi của bạn</h1>
+                <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">Ôn luyện trắc nghiệm môn <strong>Pháp luật đại cương</strong> với chế độ thi thử tính giờ, luyện tập kèm giải thích chi tiết và xáo trộn ngẫu nhiên đáp án.</p>
+              </div>
+              <div class="grid grid-cols-3 gap-3 shrink-0">
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-3.5 text-center">
+                  <div class="text-xl sm:text-2xl font-extrabold text-cyan-300">${totalQ}</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Câu hỏi</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-3.5 text-center">
+                  <div class="text-xl sm:text-2xl font-extrabold text-emerald-300">${totalAttempts}</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Lượt thi</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-3.5 text-center">
+                  <div class="text-xl sm:text-2xl font-extrabold text-amber-300">${bestOverall > 0 ? bestOverall : '—'}</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Điểm cao</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Comprehensive Card -->
+        <section class="mb-6">
+          <div class="bg-white dark:bg-[#1e293b] border-2 border-cyan-500/40 rounded-2xl p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-lg font-bold text-slate-900 dark:text-white">Tổng hợp Chương 1 – 4 (${totalQ} câu)</h2>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">Đề thi tổng hợp</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Mặc định 50 câu trong 60 phút, trộn ngẫu nhiên từ toàn bộ 4 chương để mô phỏng sát đề thi thật.</p>
+              </div>
+            </div>
+            <div class="flex gap-2.5 shrink-0">
+              <button onclick="openSetupModal('all')" class="flex-1 sm:flex-none py-2.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-white text-sm font-semibold shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-bolt"></i> Thi thử tổng hợp
+              </button>
+              <button onclick="startPractice('all')" class="flex-1 sm:flex-none py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-sm font-semibold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-book-open text-cyan-500"></i> Luyện tất cả
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter Grid -->
+        <section>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Danh sách chương ôn tập</h2>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chỉ gồm Chương 1 – Chương 4</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            ${chapterCards}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderExam() {
+      const ex = state.exam;
+      if (!ex) return renderHome();
+      const qObj = ex.questions[ex.currentIndex];
+      const chosenId = ex.answers[qObj.id];
+      const isFlagged = !!ex.flags[qObj.id];
+      const letters = ['A', 'B', 'C', 'D'];
+      const answeredCount = Object.keys(ex.answers).length;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Main Question Panel -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 flex-wrap shadow-sm">
+              <div>
+                <div class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase tracking-wide">Chế độ thi thử</div>
+                <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${ex.title}</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700 font-mono font-bold text-base">
+                  <i class="fa-regular fa-clock text-cyan-500"></i>
+                  <span id="exam-timer" class="${ex.remainingSeconds <= 60 ? 'text-rose-500 animate-pulse' : ''}">${formatTime(ex.remainingSeconds)}</span>
+                </div>
+                <button onclick="openConfirmSubmit()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-sm font-semibold shadow-md shadow-cyan-500/20">
+                  Nộp bài
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-7 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 text-xs font-bold">Câu ${ex.currentIndex + 1} / ${ex.questions.length}</span>
+                  ${qObj.verificationStatus === 'review' ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[11px] font-semibold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Cần kiểm tra</span>` : ''}
+                </div>
+                <button onclick="toggleExamFlag('${qObj.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${isFlagged ? 'bg-amber-500/20 border-amber-500/40 text-amber-600 dark:text-amber-400' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">
+                  <i class="fa-${isFlagged ? 'solid' : 'regular'} fa-flag mr-1"></i> ${isFlagged ? 'Đã đánh dấu' : 'Đánh dấu xem lại'}
+                </button>
+              </div>
+
+              <h2 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed mb-6">${qObj.text}</h2>
+
+              <div class="space-y-3">
+                ${qObj.shuffledOptions.map((opt, idx) => {
+                  const selected = chosenId === opt.id;
+                  return `
+                    <button onclick="selectExamOption('${qObj.id}', '${opt.id}')" class="w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3 ${selected ? 'border-cyan-500 bg-cyan-500/10 dark:bg-cyan-500/15' : 'border-slate-200 dark:border-slate-700 hover:border-cyan-500/50 bg-slate-50/50 dark:bg-[#0f172a]/50'}">
+                      <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${selected ? 'bg-cyan-500 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'}">${letters[idx]}</span>
+                      <span class="text-sm sm:text-base text-slate-800 dark:text-slate-100 pt-0.5">${opt.text}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="flex items-center justify-between mt-7 pt-5 border-t border-slate-200 dark:border-slate-700/80 gap-3">
+                <button onclick="goExamQuestion(${ex.currentIndex - 1})" ${ex.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-sm font-semibold disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">
+                  <i class="fa-solid fa-chevron-left"></i> Câu trước
+                </button>
+                ${ex.currentIndex < ex.questions.length - 1
+                  ? `<button onclick="goExamQuestion(${ex.currentIndex + 1})" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-sm font-semibold shadow-md shadow-cyan-500/20 flex items-center gap-2">
+                      Câu tiếp theo <i class="fa-solid fa-chevron-right"></i>
+                    </button>`
+                  : `<button onclick="openConfirmSubmit()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-semibold shadow-md flex items-center gap-2">
+                      <i class="fa-solid fa-paper-plane"></i> Nộp bài
+                    </button>`}
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Palette -->
+          <div class="lg:col-span-4">
+            <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm lg:sticky lg:top-24">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Bảng điều hướng câu hỏi</h3>
+                <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400">${answeredCount}/${ex.questions.length} đã làm</span>
+              </div>
+              <div class="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-500 dark:text-slate-400 mb-4">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-cyan-500"></span> Đã chọn</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-200 dark:bg-slate-700"></span> Chưa làm</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-500"></span> Đánh dấu</span>
+              </div>
+              <div class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[360px] overflow-y-auto pr-1">
+                ${ex.questions.map((item, i) => {
+                  const isCurr = i === ex.currentIndex;
+                  const isAns = !!ex.answers[item.id];
+                  const isFl = !!ex.flags[item.id];
+                  let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+                  if (isAns) cls = 'bg-cyan-500 text-white border-cyan-500';
+                  if (isFl) cls = 'bg-amber-500 text-white border-amber-500';
+                  if (isCurr) cls += ' ring-2 ring-offset-2 ring-cyan-400 dark:ring-offset-[#1e293b]';
+                  return `<button onclick="goExamQuestion(${i})" class="h-9 rounded-lg border text-xs font-bold transition-all ${cls}">${i + 1}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPractice() {
+      const pr = state.practice;
+      if (!pr) return renderHome();
+      const qObj = pr.questions[pr.currentIndex];
+      const chosenId = pr.answers[qObj.id];
+      const hasAnswered = !!chosenId;
+      const isCorrect = chosenId === qObj.correctOptionId;
+      const letters = ['A', 'B', 'C', 'D'];
+      const doneCount = Object.keys(pr.answers).length;
+      const pct = Math.round((doneCount / pr.questions.length) * 100);
+      const correctOptIndex = qObj.shuffledOptions.findIndex(o => o.id === qObj.correctOptionId);
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-4">
+          <!-- Practice Top Bar -->
+          <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div>
+                <div class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase">Chế độ luyện tập (Không giới hạn giờ)</div>
+                <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${pr.title}</div>
+              </div>
+              <button onclick="navigate('home')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold">
+                <i class="fa-solid fa-house mr-1"></i> Trang chủ
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
+              <span>Tiến độ luyện tập: ${doneCount}/${pr.questions.length} câu</span>
+              <span class="font-semibold text-cyan-600 dark:text-cyan-400">${pct}%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-teal-400 transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-7 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 text-xs font-bold">Câu ${pr.currentIndex + 1} / ${pr.questions.length}</span>
+              ${qObj.verificationStatus === 'review' ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[11px] font-semibold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Cần kiểm tra</span>` : ''}
+            </div>
+
+            <h2 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed mb-6">${qObj.text}</h2>
+
+            <div class="space-y-3">
+              ${qObj.shuffledOptions.map((opt, idx) => {
+                let cls = 'border-slate-200 dark:border-slate-700 hover:border-cyan-500/50 bg-slate-50/50 dark:bg-[#0f172a]/50';
+                let badge = 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300';
+                if (hasAnswered) {
+                  if (opt.id === qObj.correctOptionId) {
+                    cls = 'border-emerald-500 bg-emerald-500/15';
+                    badge = 'bg-emerald-500 text-white';
+                  } else if (opt.id === chosenId) {
+                    cls = 'border-rose-500 bg-rose-500/15';
+                    badge = 'bg-rose-500 text-white';
+                  } else {
+                    cls = 'border-slate-200 dark:border-slate-700/50 opacity-65';
+                  }
+                }
+                return `
+                  <button onclick="selectPracticeOption('${qObj.id}', '${opt.id}')" ${hasAnswered ? 'disabled' : ''} class="w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3 ${cls}">
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badge}">${letters[idx]}</span>
+                    <span class="text-sm sm:text-base text-slate-800 dark:text-slate-100 pt-0.5 flex-1">${opt.text}</span>
+                    ${hasAnswered && opt.id === qObj.correctOptionId ? '<i class="fa-solid fa-circle-check text-emerald-500 text-lg shrink-0 mt-0.5"></i>' : ''}
+                    ${hasAnswered && opt.id === chosenId && opt.id !== qObj.correctOptionId ? '<i class="fa-solid fa-circle-xmark text-rose-500 text-lg shrink-0 mt-0.5"></i>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${hasAnswered ? `
+              <div class="mt-6 p-4 sm:p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-rose-500/10 border-rose-500/30'} fade-in">
+                <div class="flex items-center gap-2 font-bold text-sm sm:text-base ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                  <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                  <span>${isCorrect ? 'Chính xác!' : `Chưa đúng! Đáp án đúng là ${letters[correctOptIndex]}.`}</span>
+                </div>
+                <p class="text-sm text-slate-700 dark:text-slate-200 mt-2 leading-relaxed">
+                  <strong>Giải thích:</strong> ${qObj.explanation || 'Chưa có giải thích cho câu hỏi này.'}
+                </p>
+              </div>
+            ` : ''}
+
+            <div class="flex items-center justify-between mt-7 pt-5 border-t border-slate-200 dark:border-slate-700/80 gap-3">
+              <button onclick="goPracticeQuestion(${pr.currentIndex - 1})" ${pr.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-sm font-semibold disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-chevron-left"></i> Câu trước
+              </button>
+              <button onclick="goPracticeQuestion(${pr.currentIndex + 1})" ${pr.currentIndex >= pr.questions.length - 1 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 text-white text-sm font-semibold shadow-md shadow-cyan-500/20 flex items-center gap-2">
+                Câu tiếp theo <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResult() {
+      const r = state.lastResult;
+      if (!r) return renderHome();
+      const letters = ['A', 'B', 'C', 'D'];
+      return `
+        <div class="max-w-4xl mx-auto space-y-6">
+          <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-cyan-500/15 text-cyan-500 text-3xl mb-4">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Kết quả bài thi</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">${r.title}</p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700">
+                <div class="text-2xl font-extrabold text-cyan-500">${r.score10}<span class="text-sm font-medium text-slate-400">/10</span></div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Điểm số</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700">
+                <div class="text-2xl font-extrabold text-emerald-500">${r.correct}/${r.total}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Câu đúng</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700">
+                <div class="text-2xl font-extrabold text-amber-500">${r.percent}%</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Độ chính xác</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700">
+                <div class="text-2xl font-extrabold text-slate-800 dark:text-white font-mono">${formatTime(r.timeSpent)}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Thời gian</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+              <button onclick="openSetupModal('${r.chapterId}')" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-sm font-semibold shadow-md shadow-cyan-500/20">
+                <i class="fa-solid fa-rotate-right mr-1.5"></i> Làm lại đề mới
+              </button>
+              <button onclick="navigate('home')" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+                Về trang chủ
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Chi tiết đáp án & Giải thích</h2>
+            ${r.details.map((d, i) => `
+              <div class="bg-white dark:bg-[#1e293b] border ${d.isCorrect ? 'border-emerald-500/40' : 'border-rose-500/40'} rounded-2xl p-5 shadow-sm">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <div class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">Câu ${i + 1}: ${d.text}</div>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 ${d.isCorrect ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'}">
+                    ${d.isCorrect ? 'Đúng' : d.chosenId ? 'Sai' : 'Chưa làm'}
+                  </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm mb-3">
+                  ${d.shuffledOptions.map((o, idx) => {
+                    const isRight = o.id === d.correctOptionId;
+                    const isPick = o.id === d.chosenId;
+                    let cls = 'bg-slate-50 dark:bg-[#0f172a] border-slate-200 dark:border-slate-700';
+                    if (isRight) cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-semibold';
+                    else if (isPick) cls = 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300';
+                    return `<div class="p-2.5 rounded-xl border ${cls}"><strong>${letters[idx]}.</strong> ${o.text}</div>`;
+                  }).join('')}
+                </div>
+                <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#0f172a]/70 p-3 rounded-xl">
+                  <strong class="text-cyan-600 dark:text-cyan-400">Giải thích:</strong> ${d.explanation || 'Chưa có giải thích.'}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHistory() {
+      return `
+        <div class="max-w-4xl mx-auto">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Lịch sử làm bài</h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Mã người dùng: <strong class="text-cyan-500">${state.userCode}</strong></p>
+            </div>
+          </div>
+          ${state.history.length === 0 ? `
+            <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center">
+              <i class="fa-regular fa-clock text-4xl text-slate-400 mb-3"></i>
+              <p class="text-slate-600 dark:text-slate-400 text-sm">Bạn chưa có lượt thi nào. Hãy bắt đầu một bài thi thử ở Trang chủ nhé!</p>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${state.history.map(h => `
+                <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="font-bold text-slate-900 dark:text-white">${h.title}</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      ${new Date(h.date).toLocaleString('vi-VN')} • Thời gian: ${formatTime(h.timeSpent)}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <div class="text-right">
+                      <div class="text-lg font-extrabold text-cyan-500">${h.score10}<span class="text-xs text-slate-400">/10</span></div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400">${h.correct}/${h.total} (${h.percent}%)</div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderManage() {
+      const filtered = state.questions.filter(item => {
+        const matchCh = state.manageFilter === 'all' || item.chapter === state.manageFilter;
+        const matchSearch = !state.manageSearch || item.text.toLowerCase().includes(state.manageSearch.toLowerCase());
+        return matchCh && matchSearch;
+      });
+
+      let formHtml = '';
+      if (state.editingQuestionId) {
+        const isNew = state.editingQuestionId === 'NEW';
+        const curr = isNew
+          ? { chapter: 'c1', text: '', options: [{ text: '' }, { text: '' }, { text: '' }, { text: '' }], correctOptionId: '', explanation: '', verificationStatus: 'verified' }
+          : state.questions.find(x => x.id === state.editingQuestionId);
+        const corrIdx = isNew ? 0 : Math.max(0, curr.options.findIndex(o => o.id === curr.correctOptionId));
+
+        formHtml = `
+          <form onsubmit="saveQuestionForm(event)" class="bg-white dark:bg-[#1e293b] border-2 border-cyan-500/40 rounded-2xl p-5 sm:p-6 mb-6 space-y-4">
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">${isNew ? 'Thêm câu hỏi mới' : 'Chỉnh sửa câu hỏi'}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-500 mb-1">Chương</label>
+                <select id="q-chapter" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0f172a] border border-slate-300 dark:border-slate-600 text-sm">
+                  ${state.chapters.map(c => `<option value="${c.id}" ${curr.chapter === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-500 mb-1">Trạng thái xác minh</label>
+                <select id="q-status" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0f172a] border border-slate-300 dark:border-slate-600 text-sm">
+                  <option value="verified" ${curr.verificationStatus === 'verified' ? 'selected' : ''}>Đã xác minh</option>
+                  <option value="review" ${curr.verificationStatus === 'review' ? 'selected' : ''}>Cần kiểm tra</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 mb-1">Nội dung câu hỏi</label>
+              <textarea id="q-text" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0f172a] border border-slate-300 dark:border-slate-600 text-sm">${curr.text}</textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${[0, 1, 2, 3].map(i => `
+                <div>
+                  <label class="block text-xs font-medium text-slate-500 mb-1">Phương án ${['A', 'B', 'C', 'D'][i]}</label>
+                  <input id="q-opt-${i}" type="text" value="${(curr.options[i]?.text || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0f172a] border border-slate-300 dark:border-slate-600 text-sm" />
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-500 mb-1">Đáp án đúng</label>
+                <select id="q-correct" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0f172a] border border-slate-300 dark:border-slate-600 text-sm">
+                  <option value="0" ${corrIdx === 0 ? 'selected' : ''}>A</option>
+                  <option value="1" ${corrIdx === 1 ? 'selected' : ''}>B</option>
+                  <option value="2" ${corrIdx === 2 ? 'selected' : ''}>C</option>
+                  <option value="3" ${corrIdx === 3 ? 'selected' : ''}>D</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-slate-500 mb-1">Giải thích chi tiết</label>
+                <input id="q-exp" type="text" value="${(curr.explanation || '').replace(/"/g, '&quot;')}" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0f172a] border border-slate-300 dark:border-slate-600 text-sm" />
+              </div>
+            </div>
+            <div class="flex gap-2 justify-end">
+              <button type="button" onclick="cancelEditQuestion()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-sm font-semibold">Hủy</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-sm font-semibold">Lưu câu hỏi</button>
+            </div>
+          </form>
+        `;
+      }
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Quản lý ngân hàng câu hỏi</h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Tổng cộng <strong>${state.questions.length}</strong> câu hỏi thuộc ${state.chapters.length} chương.</p>
+            </div>
+            <button onclick="startAddQuestion()" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-sm font-semibold shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-plus"></i> Thêm câu hỏi
+            </button>
+          </div>
+
+          ${formHtml}
+
+          <!-- Add Chapter -->
+          <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row gap-2">
+            <input id="new-chapter-name" type="text" placeholder="Thêm chương mới (ví dụ: Chương mở rộng...)" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0f172a] border border-slate-300 dark:border-slate-600 text-sm" />
+            <button onclick="addNewChapter()" class="px-4 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-white text-sm font-semibold shrink-0">Thêm chương</button>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select onchange="setManageFilter(this.value)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700 text-sm">
+              <option value="all" ${state.manageFilter === 'all' ? 'selected' : ''}>Tất cả các chương</option>
+              ${state.chapters.map(c => `<option value="${c.id}" ${state.manageFilter === c.id ? 'selected' : ''}>${c.shortName}</option>`).join('')}
+            </select>
+            <input type="text" value="${state.manageSearch}" oninput="setManageSearch(this.value)" placeholder="Tìm kiếm nội dung câu hỏi..." class="flex-1 px-3.5 py-2 rounded-xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+
+          <div class="space-y-2.5">
+            ${filtered.slice(0, 60).map(item => `
+              <div class="bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">Câu ${item.id}</span>
+                    ${item.verificationStatus === 'review' ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400">Cần kiểm tra</span>` : ''}
+                  </div>
+                  <div class="text-sm font-medium text-slate-800 dark:text-slate-100 line-clamp-2">${item.text}</div>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                  <button onclick="startEditQuestion('${item.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-semibold">Sửa</button>
+                  <button onclick="deleteQuestion('${item.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 hover:bg-rose-500/25 text-xs font-semibold">Xóa</button>
+                </div>
+              </div>
+            `).join('')}
+            ${filtered.length > 60 ? `<p class="text-center text-xs text-slate-500 py-2">Đang hiển thị 60/${filtered.length} câu hỏi. Hãy dùng ô tìm kiếm để lọc nhanh.</p>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // Boot
+    initTheme();
+    render();
+  </script>
+</body>
+</html>
